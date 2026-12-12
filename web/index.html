@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-brand-theme="0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Feral Podcast — Sovereign Broadcast Archive &amp; RSS Studio</title>
+    <meta
+      name="description"
+      content="Zero-rent podcast broadcast network, episode archive, and RSS 2.0 publishing studio built from the feral-podcast repository."
+    />
+    <meta
+      property="og:title"
+      content="Feral Podcast — Sovereign Broadcast Archive &amp; RSS Studio"
+    />
+    <meta
+      property="og:description"
+      content="Zero-rent podcast broadcast network, episode archive, and RSS 2.0 publishing studio built from the feral-podcast repository."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      (function () {
+        try {
+          var raw = window.localStorage.getItem('feral-podcast-brand-theme');
+          var id = raw === '0' || raw === '1' || raw === '2' || raw === '3' ? raw : '0';
+          document.documentElement.dataset.brandTheme = id;
+          document.documentElement.classList.toggle('dark', id === '1');
+        } catch (e) {
+          document.documentElement.dataset.brandTheme = '0';
+        }
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500..600&family=Fredoka:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Special+Elite&family=Varela+Round&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

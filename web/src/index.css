@@ -1,0 +1,294 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * BrandStyleBible Semantic Theme Tokens
+ * Stored as numeric index 0..3 in localStorage ("feral-podcast-brand-theme").
+ * All foreground/background pairs are calibrated for WCAG 2.2 Level AA (>= 4.5:1 text, >= 3:1 controls).
+ */
+
+/* 0: Kawaii Orchestration (Primary Default) */
+:root,
+:root[data-brand-theme="0"] {
+  --t-canvas: #ffe8f0;
+  --t-canvas-gradient: linear-gradient(180deg, #ffd6e5 0%, #f4ecf9 52%, #d7f0e7 100%);
+  --t-surface: #fffdfb;
+  --t-surface-alt: #e2d9f3;
+  --t-surface-muted: #e2d9f3;
+  --t-surface-hover: #d7f0e7;
+  --t-ink: #4a3b52;
+  --t-ink-body: #3e3145;
+  --t-ink-muted: #594963;
+  --t-border: #4a3b52;
+  --t-border-subtle: #cbafea;
+  --t-accent: #ffb7b2;
+  --t-accent-hover: #fce38a;
+  --t-accent-fg: #4a3b52;
+  --t-accent-text: #7d2347;
+  --t-btn-primary: #4a3b52;
+  --t-btn-primary-hover: #36293d;
+  --t-btn-primary-fg: #fffdfb;
+  --t-active-tab-bg: #fce38a;
+  --t-active-tab-fg: #4a3b52;
+  --t-status-ok: #1b5e43;
+  --t-status-warn: #7c4700;
+  --t-status-err: #8e1e3f;
+  --t-focus: #4a3b52;
+  --t-font-display: "Fredoka", "Varela Round", ui-rounded, sans-serif;
+  --t-font-body: "Varela Round", "Plus Jakarta Sans", ui-rounded, sans-serif;
+  --t-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --t-border-width: 2px;
+  --t-radius-card: 18px;
+  --t-radius-control: 14px;
+  --t-card-shadow: 0 3px 0 #4a3b52;
+  --t-control-shadow: 0 2px 0 #4a3b52;
+  --t-heading-shadow: 0 1px 0 rgba(74, 59, 82, 0.16);
+}
+
+/* 1: 90's Grunge (Seattle Rain — Dark Analog) */
+:root[data-brand-theme="1"] {
+  --t-canvas: #1a1a1a;
+  --t-canvas-gradient: linear-gradient(180deg, #1a1a1a 0%, #1d2227 55%, #181a18 100%);
+  --t-surface: #232a32;
+  --t-surface-alt: #2b3540;
+  --t-surface-muted: #313e4b;
+  --t-surface-hover: #3a4754;
+  --t-ink: #f0ece3;
+  --t-ink-body: #ddd8cc;
+  --t-ink-muted: #c2c3bf;
+  --t-border: #6c706e;
+  --t-border-subtle: #3d4854;
+  --t-accent: #6b2d2a;
+  --t-accent-hover: #833834;
+  --t-accent-fg: #f0ece3;
+  --t-accent-text: #e38c85;
+  --t-btn-primary: #4a5320;
+  --t-btn-primary-hover: #5c6728;
+  --t-btn-primary-fg: #f0ece3;
+  --t-active-tab-bg: #6b2d2a;
+  --t-active-tab-fg: #f0ece3;
+  --t-status-ok: #b8d888;
+  --t-status-warn: #f0c969;
+  --t-status-err: #f29a94;
+  --t-focus: #e38c85;
+  --t-font-display: "Archivo Black", "Plus Jakarta Sans", Impact, sans-serif;
+  --t-font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --t-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --t-border-width: 1px;
+  --t-radius-card: 2px;
+  --t-radius-control: 2px;
+  --t-card-shadow: none;
+  --t-control-shadow: none;
+  --t-heading-shadow: none;
+}
+
+/* 2: 90's Indie Record Store (Sticker Slap) */
+:root[data-brand-theme="2"] {
+  --t-canvas: #d3d3d3;
+  --t-canvas-gradient: linear-gradient(180deg, #d3d3d3 0%, #dcdcdc 100%);
+  --t-surface: #ffffff;
+  --t-surface-alt: #f4f4f4;
+  --t-surface-muted: #e6e6e6;
+  --t-surface-hover: #e0ff00;
+  --t-ink: #0a0a0a;
+  --t-ink-body: #181818;
+  --t-ink-muted: #3a3a3a;
+  --t-border: #0a0a0a;
+  --t-border-subtle: #b5b5b5;
+  --t-accent: #ff007f;
+  --t-accent-hover: #e0ff00;
+  --t-accent-fg: #0a0a0a;
+  --t-accent-text: #b30059;
+  --t-btn-primary: #0a0a0a;
+  --t-btn-primary-hover: #262626;
+  --t-btn-primary-fg: #e0ff00;
+  --t-active-tab-bg: #00e5ff;
+  --t-active-tab-fg: #0a0a0a;
+  --t-status-ok: #0d5c33;
+  --t-status-warn: #7a4b00;
+  --t-status-err: #b30059;
+  --t-focus: #b30059;
+  --t-font-display: "Archivo Black", "Plus Jakarta Sans", sans-serif;
+  --t-font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --t-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --t-border-width: 2px;
+  --t-radius-card: 4px;
+  --t-radius-control: 4px;
+  --t-card-shadow: 3px 3px 0 #0a0a0a;
+  --t-control-shadow: 2px 2px 0 #0a0a0a;
+  --t-heading-shadow: none;
+}
+
+/* 3: 80's Saturday Detention (Shermer High) */
+:root[data-brand-theme="3"] {
+  --t-canvas: #d9d0c1;
+  --t-canvas-gradient: linear-gradient(180deg, #d9d0c1 0%, #cfc5b3 100%);
+  --t-surface: #f7f3ea;
+  --t-surface-alt: #ede6d8;
+  --t-surface-muted: #e5dccb;
+  --t-surface-hover: #f3e4b2;
+  --t-ink: #1e2622;
+  --t-ink-body: #2a332e;
+  --t-ink-muted: #464e49;
+  --t-border: #6c6457;
+  --t-border-subtle: #c8beab;
+  --t-accent: #9e1b22;
+  --t-accent-hover: #2a4b3c;
+  --t-accent-fg: #f7f3ea;
+  --t-accent-text: #9e1b22;
+  --t-btn-primary: #2a4b3c;
+  --t-btn-primary-hover: #1e382c;
+  --t-btn-primary-fg: #f7f3ea;
+  --t-active-tab-bg: #2a4b3c;
+  --t-active-tab-fg: #f7f3ea;
+  --t-status-ok: #214e39;
+  --t-status-warn: #784c00;
+  --t-status-err: #9e1b22;
+  --t-focus: #9e1b22;
+  --t-font-display: "Special Elite", "Fraunces", Georgia, serif;
+  --t-font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --t-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --t-border-width: 1px;
+  --t-radius-card: 4px;
+  --t-radius-control: 4px;
+  --t-card-shadow: 0 1px 0 rgba(30, 38, 34, 0.14);
+  --t-control-shadow: none;
+  --t-heading-shadow: none;
+}
+
+@theme inline {
+  --color-canvas: var(--t-canvas);
+  --color-surface: var(--t-surface);
+  --color-surface-alt: var(--t-surface-alt);
+  --color-surface-muted: var(--t-surface-muted);
+  --color-surface-hover: var(--t-surface-hover);
+  --color-ink: var(--t-ink);
+  --color-ink-body: var(--t-ink-body);
+  --color-ink-muted: var(--t-ink-muted);
+  --color-border-main: var(--t-border);
+  --color-border-subtle: var(--t-border-subtle);
+  --color-accent: var(--t-accent);
+  --color-accent-hover: var(--t-accent-hover);
+  --color-accent-fg: var(--t-accent-fg);
+  --color-accent-text: var(--t-accent-text);
+  --color-btn-primary: var(--t-btn-primary);
+  --color-btn-primary-hover: var(--t-btn-primary-hover);
+  --color-btn-primary-fg: var(--t-btn-primary-fg);
+  --color-active-tab-bg: var(--t-active-tab-bg);
+  --color-active-tab-fg: var(--t-active-tab-fg);
+  --color-status-ok: var(--t-status-ok);
+  --color-status-warn: var(--t-status-warn);
+  --color-status-err: var(--t-status-err);
+  --font-serif: var(--t-font-display);
+  --font-sans: var(--t-font-body);
+  --font-mono: var(--t-font-mono);
+}
+
+@layer base {
+  html {
+    font-family: var(--t-font-body);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--t-canvas);
+    background-image: var(--t-canvas-gradient);
+    background-attachment: fixed;
+    color: var(--t-ink);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    text-shadow: var(--t-heading-shadow);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--t-focus);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .brand-card {
+    background-color: var(--t-surface);
+    border-width: var(--t-border-width);
+    border-style: solid;
+    border-color: var(--t-border);
+    border-radius: var(--t-radius-card);
+    box-shadow: var(--t-card-shadow);
+  }
+
+  .brand-control {
+    border-width: var(--t-border-width);
+    border-style: solid;
+    border-color: var(--t-border);
+    border-radius: var(--t-radius-control);
+  }
+
+  .brand-btn-accent {
+    background-color: var(--t-accent);
+    color: var(--t-accent-fg);
+    border-width: var(--t-border-width);
+    border-style: solid;
+    border-color: var(--t-border);
+    border-radius: var(--t-radius-control);
+    box-shadow: var(--t-control-shadow);
+  }
+
+  .brand-btn-accent:hover:not(:disabled) {
+    background-color: var(--t-accent-hover);
+  }
+
+  .brand-btn-primary {
+    background-color: var(--t-btn-primary);
+    color: var(--t-btn-primary-fg);
+    border-width: var(--t-border-width);
+    border-style: solid;
+    border-color: var(--t-border);
+    border-radius: var(--t-radius-control);
+    box-shadow: var(--t-control-shadow);
+  }
+
+  .brand-btn-primary:hover:not(:disabled) {
+    background-color: var(--t-btn-primary-hover);
+  }
+
+  .brand-tab-active {
+    background-color: var(--t-active-tab-bg);
+    color: var(--t-active-tab-fg);
+    border-width: var(--t-border-width);
+    border-style: solid;
+    border-color: var(--t-border);
+    border-radius: var(--t-radius-control);
+  }
+
+  .brand-input {
+    background-color: var(--t-surface);
+    color: var(--t-ink);
+    border-width: var(--t-border-width);
+    border-style: solid;
+    border-color: var(--t-border);
+    border-radius: var(--t-radius-control);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Feral Podcast",
+  "description": "Zero-rent podcast broadcast network, episode archive, and RSS 2.0 publishing studio built from the feral-podcast repository.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
