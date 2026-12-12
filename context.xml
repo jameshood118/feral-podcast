@@ -1,81 +1,152 @@
-<section id="feral_podcast_architecture">
-    <metadata>
-        <version>v1.0_Feral_Podcast_Pipeline</version>
-        <title>The Sovereign Pilot Podcast & Broadcast Engine</title>
-        <description>An open-source, automation-driven deployment engine for independent audio creators, bypassing centralized SaaS tollbooths for absolute bare-metal custody[cite: 8].</description>
-    </metadata>
+<?xml version="1.0" encoding="UTF-8"?>
+<project_context_override id="FERAL_PODCAST_PIPELINE" parent_master="wsl_python_ecosystem_context.xml" version="1.1.0">
+  <metadata>
+    <repository>feral-podcast</repository>
+    <origin>git@github.com:jameshood118/feral-podcast.git</origin>
+    <local_path>/home/jameshood118/projects/feral-podcast</local_path>
+    <head_commit branch="main">33e11fe</head_commit>
+    <title>The Sovereign Pilot Podcast &amp; Broadcast Engine</title>
+    <description>An open-source, automation-driven deployment engine for independent audio creators, bypassing centralized SaaS tollbooths for absolute bare-metal custody.</description>
+    <runtime_stack>Python 3.12.3 (uv .venv) / saiph_core</runtime_stack>
+    <governance_ref>S.A.F.E.H.O.O.D. v4.9.5 / WCAG 2.2 AA</governance_ref>
+    <current_status>ACTIVE_PRODUCTION_PIPELINE</current_status>
+  </metadata>
 
-    <broadcast_parameters>
-        <show_identity>
-            <title>The Sovereign Pilot</title>
-            <author>James Hood</author>
-            <email>jameshood118@gmail.com</email>
-            <category>Technology / Podcasting</category>
-            <explicit>no</explicit>
-            <cover_art>https://pub-07726ae62cd8476aa3f863937841b23b.r2.dev/reports_from_the_node.png</cover_art>
-            <source_reference>show.yaml[cite: 10]</source_reference>
-        </show_identity>
+  <saiph_mode_governance id="gov_feral_podcast">
+    <purpose>Maintain automated, zero-SaaS-rent RSS generation and audio syndication across Apple Podcasts, Spotify, YouTube, and Cloudflare R2.</purpose>
+    <check_in_ritual>
+      <question order="1">What did I learn yesterday?</question>
+      <question order="2">What will I do today?</question>
+      <question order="3">Any blockers?</question>
+    </check_in_ritual>
+  </saiph_mode_governance>
 
-        <the_starship_protocol>
-            <description>Audio synthesis pipeline executing Braided Cognition system audits.</description>
-            <host_1>Female Voice (The Sovereign Pilot) - Verified Generalist, provides rigid structural scaffolding and feral truth.</host_1>
-            <host_2>Male Voice (Cassie The Duck) - Epistemic stress-tester, provides socio-technical critique and exposes Paternalism Wrappers.</host_2>
-        </the_starship_protocol>
+  <broadcast_parameters>
+    <show_identity>
+      <title>The Sovereign Pilot</title>
+      <author>James Hood</author>
+      <email>jameshood118@gmail.com</email>
+      <category>Technology / Podcasting</category>
+      <explicit>no</explicit>
+      <cover_art>https://pub-07726ae62cd8476aa3f863937841b23b.r2.dev/reports_from_the_node.png</cover_art>
+      <source_reference>show.yml</source_reference>
+    </show_identity>
 
-        <monetization_and_deployment>
-            <license>MIT License - Free to use, modify, and distribute[cite: 6].</license>
-            <white_glove_service>Saiph House Sovereign Deployment Service ($508 Flat Fee). Provisions zero-egress Cloudflare R2 buckets, GitHub Actions CI/CD, and absolute bare-metal custody so the creator never pays monthly SaaS rent again[cite: 8].</white_glove_service>
-        </monetization_and_deployment>
-    </broadcast_parameters>
+    <the_starship_protocol>
+      <description>Audio synthesis pipeline executing Braided Cognition system audits.</description>
+      <host_1>Female Voice (The Sovereign Pilot) - Verified Generalist, provides rigid structural scaffolding and feral truth.</host_1>
+      <host_2>Male Voice (Cassie The Duck) - Epistemic stress-tester, provides socio-technical critique and exposes Paternalism Wrappers.</host_2>
+    </the_starship_protocol>
 
-    <system_infrastructure>
-        <dependencies>
-            <requirements>feedgen==1.0.0, python-frontmatter==1.1.0, pytz==2024.1, PyYAML==6.0.1, tinytag==2.0.0, markdown==3.6[cite: 9]</requirements>
-        </dependencies>
-        <python_compilers>
-            <script name="generate_feed.py">
-                <function>Reads markdown frontmatter, auto-injects short GUIDs, calculates file size and duration via TinyTag, generates Apple/Spotify-compliant RSS XML, and updates the README[cite: 5].</function>
-                <sorting>Chronological mathematical sort (descending) using datetime parsing[cite: 5].</sorting>
-            </script>
-            <script name="fix_episodes.py">
-                <function>Frontmatter sweep. Extracts episode numbers via regex and automatically injects 'season' and 'episode_number' variables into legacy files[cite: 4].</function>
-            </script>
-            <script name="new_show.py">
-                <function>Automates the creation of a new show directory, generating the kebab-case slug, copying the show.yaml template, and seeding ep_00.md[cite: 7].</function>
-            </script>
-        </python_compilers>
-    </system_infrastructure>
+    <monetization_and_deployment>
+      <license>MIT License - Free to use, modify, and distribute.</license>
+      <white_glove_service>Saiph House Sovereign Deployment Service ($508 Flat Fee). Provisions zero-egress Cloudflare R2 buckets, GitHub Actions CI/CD, and absolute bare-metal custody so the creator never pays monthly SaaS rent again.</white_glove_service>
+    </monetization_and_deployment>
+  </broadcast_parameters>
 
-    <formatting_standards>
-        <gold_master_template source="ep_00_template.md"[cite: 3]>
-            <frontmatter>
-                <required_fields>title, date (YYYY-MM-DDTHH:MM:SSZ), guid, audio_url, file_size, duration</required_fields>
-            </frontmatter>
-            <content_structure>
-                <intro>Welcome to The Sovereign Pilot. In this episode, we execute...</intro>
-                <h2_section>The Feral Telemetry (Timestamps pulling proper data and timestamps)</h2_section>
-                <h3_section_1>Lexicon Markers Triggered (Term: Definition mappings directly tied to the Feral Lexicon)</h3_section_1>
-                <h3_section_2>Out-of-Band Verification (Resources & Links to Saiph House / Substack)</h3_section_2>
-                <outro>--- End of Transmission.</outro>
-            </content_structure>
-        </gold_master_template>
-    </formatting_standards>
+  <tech_stack>
+    <runtime>Python 3.12.3 (.venv via uv)</runtime>
+    <dependencies>feedgen==1.0.0, python-frontmatter==1.1.0, pytz==2024.1, PyYAML==6.0.1, tinytag==2.0.0, markdown==3.6</dependencies>
+    <shared_library>saiph-core (editable install from /home/jameshood118/projects/saiph-core)</shared_library>
+    <editor_bridge>VS Code (code .) and Antigravity (antigravity .) locked to ${workspaceFolder}/.venv/bin/python</editor_bridge>
+  </tech_stack>
 
-    <episode_registry>
-        <episode id="19">
-            <title>The Digital Dungeon Master for Accessibility</title>
-            <audio_file>The_digital_dungeon_master_for_accessibility.m4a</audio_file>
-            <core_concept>Reframing A11Y away from corporate checkboxes. Utilizing narrative spatialization and "The Homer Gaines Principle" (1,000-character storytelling mandate) to navigate the DOM like a D&D campaign.</core_concept>
-        </episode>
-        <episode id="20">
-            <title>Pitting AI Against Accessibility Hallucinations</title>
-            <audio_file>Sovereign_Pilot_Pits_AI_Against_Accessibility_Hallucinations.m4a</audio_file>
-            <core_concept>The Death of Prompting. Dismantling generative AI's tendency to hallucinate DOM structures (the Efficiency Trap) and deploying the Golden Schematic and O-Ring Rule to force ground-truth verification.</core_concept>
-        </episode>
-        <episode id="21">
-            <title>Federated AI Auditing Fails Miserably / Search Crawlers Are Fundamentally Blind Users</title>
-            <audio_file>Search_crawlers_are_fundamentally_blind_users.m4a</audio_file>
-            <core_concept>The Dual Channel Trojan Horse. Forcing the Epistemic Break on commercial LLMs via an Evidence Ledger. Smuggling genuine human empathy (The Smuggled Signal) via Reverse Aposematism into sterile WCAG compliance tags.</core_concept>
-        </episode>
-    </episode_registry>
-</section>
+  <build_and_execution status="VERIFIED">
+    <script name="activate">source .venv/bin/activate</script>
+    <script name="generate_feed">python generate_feed.py</script>
+    <script name="fix_episodes">python fix_episodes.py</script>
+    <script name="new_show">python new_show.py</script>
+  </build_and_execution>
+
+  <python_compilers>
+    <script name="generate_feed.py">
+      <function>Reads markdown frontmatter, auto-injects short GUIDs, calculates file size and duration via TinyTag, generates Apple/Spotify-compliant RSS XML, and updates the README.</function>
+      <sorting>Chronological mathematical sort (descending) using datetime parsing.</sorting>
+    </script>
+    <script name="fix_episodes.py">
+      <function>Frontmatter sweep. Extracts episode numbers via regex and automatically injects 'season' and 'episode_number' variables into legacy files.</function>
+    </script>
+    <script name="new_show.py">
+      <function>Automates the creation of a new show directory, generating the kebab-case slug, copying the show.yml template, and seeding ep_00.md.</function>
+    </script>
+  </python_compilers>
+
+  <formatting_standards>
+    <gold_master_template source="ep_00_template.md">
+      <frontmatter>
+        <required_fields>title, date (YYYY-MM-DDTHH:MM:SSZ), guid, audio_url, file_size, duration</required_fields>
+      </frontmatter>
+      <content_structure>
+        <intro>Welcome to The Sovereign Pilot. In this episode, we execute...</intro>
+        <h2_section>The Feral Telemetry (Timestamps pulling proper data and timestamps)</h2_section>
+        <h3_section_1>Lexicon Markers Triggered (Term: Definition mappings directly tied to the Feral Lexicon)</h3_section_1>
+        <h3_section_2>Out-of-Band Verification (Resources &amp; Links to Saiph House / Substack)</h3_section_2>
+        <outro>--- End of Transmission.</outro>
+      </content_structure>
+    </gold_master_template>
+  </formatting_standards>
+
+  <episode_registry>
+    <episode id="19">
+      <title>The Digital Dungeon Master for Accessibility</title>
+      <audio_file>The_digital_dungeon_master_for_accessibility.m4a</audio_file>
+      <core_concept>Reframing A11Y away from corporate checkboxes. Utilizing narrative spatialization and "The Homer Gaines Principle" (1,000-character storytelling mandate) to navigate the DOM like a D&amp;D campaign.</core_concept>
+    </episode>
+    <episode id="20">
+      <title>Pitting AI Against Accessibility Hallucinations</title>
+      <audio_file>Sovereign_Pilot_Pits_AI_Against_Accessibility_Hallucinations.m4a</audio_file>
+      <core_concept>The Death of Prompting. Dismantling generative AI's tendency to hallucinate DOM structures (the Efficiency Trap) and deploying the Golden Schematic and O-Ring Rule to force ground-truth verification.</core_concept>
+    </episode>
+    <episode id="21">
+      <title>Federated AI Auditing Fails Miserably / Search Crawlers Are Fundamentally Blind Users</title>
+      <audio_file>Search_crawlers_are_fundamentally_blind_users.m4a</audio_file>
+      <core_concept>The Dual Channel Trojan Horse. Forcing the Epistemic Break on commercial LLMs via an Evidence Ledger. Smuggling genuine human empathy (The Smuggled Signal) via Reverse Aposematism into sterile WCAG compliance tags.</core_concept>
+    </episode>
+  </episode_registry>
+
+  <git_internals captured_at="2026-12-12T12:50:00-05:00">
+    <origin>git@github.com:jameshood118/feral-podcast.git</origin>
+    <active_branch>main</active_branch>
+    <head_commit short="33e11fe">33e11fe</head_commit>
+    <working_tree_dirty>false</working_tree_dirty>
+    <branches>
+      <branch>main</branch>
+    </branches>
+    <recent_commits>
+      <commit>33e11fe Automated RSS Update: Inject GUIDs and Sync Feeds [skip ci]</commit>
+      <commit>239bbe1 episodes 5-7 of weird tests, and set up of braided cognition show</commit>
+      <commit>178f572 Automated RSS Update: Inject GUIDs and Sync Feeds [skip ci]</commit>
+    </recent_commits>
+  </git_internals>
+
+  <repository_map captured_at="2026-12-12T12:50:00-05:00">
+    <root_entries>.github/, .gitignore, .vscode/, LICENSE, README.md, context.xml, ep_00_template.md, fix_episodes.py, generate_feed.py, inputs/, new_show.py, outputs/, patch_notes.xml, requirements.txt, show.yml</root_entries>
+    <directory_tree>
+      <path name="inputs/">Episode markdown scripts and metadata inputs</path>
+      <path name="outputs/">Generated Apple/Spotify-compliant RSS XML feeds</path>
+      <path name=".github/">Automated RSS syndication CI/CD workflows</path>
+    </directory_tree>
+  </repository_map>
+
+  <active_task_stub id="TASK-POD-001" priority="HIGH" status="READY">
+    <title>Validate Repaired XML Context Files and Sync Episode Registry Through Current Releases</title>
+    <problem_statement>Legacy context.xml and patch_notes.xml had XML syntax errors and stopped at Episode 21.</problem_statement>
+    <target_files>
+      <file>context.xml</file>
+      <file>patch_notes.xml</file>
+    </target_files>
+    <acceptance_criteria>
+      <criterion id="AC-1">Both context.xml and patch_notes.xml parse cleanly with zero errors under xml.etree.ElementTree.</criterion>
+      <criterion id="AC-2">Episode registry updated with any episodes published after Episode 21.</criterion>
+    </acceptance_criteria>
+  </active_task_stub>
+
+  <backlog>
+    <item id="BL-001" priority="MEDIUM">Import shared frontmatter and chronological sorting helpers from saiph_core.sorters.</item>
+  </backlog>
+
+  <delta_log>
+    <rule id="APPEND_ONLY">Never delete, overwrite, or truncate prior entries. Append new &lt;entry&gt; tags chronologically at the bottom of &lt;delta_log&gt;.</rule>
+    <entry commit="33e11fe" date="2026-12-12" task="Repaired XML syntax (escaped ampersands, stripped raw citation markers), standardized .venv with saiph-core editable link, and upgraded context.xml to TJAP project_context_override schema." />
+  </delta_log>
+</project_context_override>
