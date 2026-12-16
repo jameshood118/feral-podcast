@@ -11,7 +11,7 @@ import type {
 
 const GITHUB_API_BASE = 'https://api.github.com';
 const DEFAULT_GITHUB_REPO = 'jameshood118/feral-podcast';
-const DATA_REPO_ROOT = path.resolve(process.cwd(), 'data', 'feral-podcast');
+const DATA_REPO_ROOT = process.env.FERAL_REPO_ROOT ? path.resolve(process.env.FERAL_REPO_ROOT) : path.resolve(process.cwd(), '..');
 
 const MANAGED_ROOT_FILES = new Set([
   'README.md',

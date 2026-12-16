@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<shard id="Feral Podcast Pipeline" name="patch_notes" version="4.9.2" date="2026-12-12" location="Midland, MI">
+<shard id="Feral Podcast Pipeline" name="patch_notes" version="4.9.3" date="2026-12-16" location="Midland, MI">
   <section name="patch_notes">
     <note version="1.0.0" date="2026-07-15" location="Huntsville, AL">
       <added>

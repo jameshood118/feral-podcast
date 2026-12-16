@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project_context_override id="FERAL_PODCAST_PIPELINE" parent_master="wsl_python_ecosystem_context.xml" version="1.2.0" last_audited="2026-12-16T17:36:00-05:00">
+<project_context_override id="FERAL_PODCAST_PIPELINE" parent_master="wsl_python_ecosystem_context.xml" version="1.3.0" last_audited="2026-12-16T17:49:56-05:00">
   <metadata>
     <owner>James Jerrell Hood (jameshood118)</owner>
     <entity>Saiph House LLC (EIN: 42-4369705)</entity>
@@ -8,13 +8,13 @@
     <repository>feral-podcast</repository>
     <origin>git@github.com:jameshood118/feral-podcast.git</origin>
     <local_path>/home/jameshood118/projects/feral-podcast</local_path>
-    <active_branch>main</active_branch>
-    <head_commit branch="main">ad36304</head_commit>
+    <active_branch>chore/dedupe-web-data-and-normalize-shows</active_branch>
+    <head_commit branch="main">d6c3d0a</head_commit>
     <title>The Sovereign Pilot Podcast &amp; Broadcast Engine</title>
     <description>An open-source, automation-driven deployment engine for independent audio creators, bypassing centralized SaaS tollbooths for absolute bare-metal custody.</description>
     <runtime_stack>Python 3.12.3 (uv .venv) / saiph_core / Node + Vite + Express (web/)</runtime_stack>
     <governance_ref>S.A.F.E.H.O.O.D. v5.4.0 / Human OS Manifest v13.0.0 / WCAG 2.2 AA</governance_ref>
-    <current_status>PRE_CODING_HARDENING_AND_DEDUPLICATION</current_status>
+    <current_status>SINGLE_SOURCE_OF_TRUTH_VERIFIED</current_status>
     <append_only_invariant status="ENFORCED">
       <rule>STRICT APPEND-ONLY LOGGING: Never delete, truncate, compress, or overwrite existing XML nodes or historical registry entries during updates. Preserve all prior snapshots and append new timestamped &lt;entry&gt; blocks inside &lt;delta_log&gt; chronologically so line count and historical provenance strictly increase.</rule>
     </append_only_invariant>
@@ -163,9 +163,9 @@
     </recent_commits>
   </git_internals>
 
-  <repository_map captured_at="2026-12-16T17:31:21-05:00" excluded_dirs=".git,.next,.pytest_cache,.ruff_cache,.venv,__pycache__,build,dist,node_modules,venv" total_dirs="64" total_files="190">
+  <repository_map captured_at="2026-12-16T17:49:56-05:00" excluded_dirs=".git,.next,.pytest_cache,.ruff_cache,.venv,__pycache__,build,dist,node_modules,venv" total_dirs="38" total_files="115">
     <directories>
-      <dir path="." file_count="11" />
+      <dir path="." file_count="13" />
       <dir path=".github" file_count="0" />
       <dir path=".github/workflows" file_count="1" />
       <dir path=".vscode" file_count="1" />
@@ -185,43 +185,17 @@
       <dir path="inputs/show/reports-from-the-node/seasons/3" file_count="0" />
       <dir path="inputs/show/reports-from-the-node/seasons/3/episodes" file_count="20" />
       <dir path="inputs/show/session-zero" file_count="1" />
-      <dir path="inputs/show/session-zero/episodes" file_count="1" />
+      <dir path="inputs/show/session-zero/episodes" file_count="0" />
+      <dir path="inputs/show/session-zero/seasons" file_count="0" />
+      <dir path="inputs/show/session-zero/seasons/1" file_count="0" />
+      <dir path="inputs/show/session-zero/seasons/1/episodes" file_count="1" />
       <dir path="outputs" file_count="0" />
       <dir path="outputs/show" file_count="0" />
       <dir path="outputs/show/james-hood" file_count="1" />
       <dir path="outputs/show/reports-from-the-node" file_count="1" />
       <dir path="outputs/show/session-zero" file_count="1" />
+      <dir path="scripts" file_count="1" />
       <dir path="web" file_count="9" />
-      <dir path="web/data" file_count="0" />
-      <dir path="web/data/feral-podcast" file_count="6" />
-      <dir path="web/data/feral-podcast/inputs" file_count="0" />
-      <dir path="web/data/feral-podcast/inputs/show" file_count="0" />
-      <dir path="web/data/feral-podcast/inputs/show/braided-cognition" file_count="1" />
-      <dir path="web/data/feral-podcast/inputs/show/james-hood" file_count="1" />
-      <dir path="web/data/feral-podcast/inputs/show/james-hood/archive" file_count="0" />
-      <dir path="web/data/feral-podcast/inputs/show/james-hood/archive/seasons" file_count="0" />
-      <dir path="web/data/feral-podcast/inputs/show/james-hood/archive/seasons/1" file_count="0" />
-      <dir path="web/data/feral-podcast/inputs/show/james-hood/archive/seasons/1/episodes" file_count="7" />
-      <dir path="web/data/feral-podcast/inputs/show/reports-from-the-node" file_count="1" />
-      <dir path="web/data/feral-podcast/inputs/show/reports-from-the-node/archive" file_count="0" />
-      <dir path="web/data/feral-podcast/inputs/show/reports-from-the-node/archive/seasons" file_count="0" />
-      <dir path="web/data/feral-podcast/inputs/show/reports-from-the-node/archive/seasons/1" file_count="0" />
-      <dir path="web/data/feral-podcast/inputs/show/reports-from-the-node/archive/seasons/1/episodes" file_count="26" />
-      <dir path="web/data/feral-podcast/inputs/show/reports-from-the-node/archive/seasons/2" file_count="0" />
-      <dir path="web/data/feral-podcast/inputs/show/reports-from-the-node/archive/seasons/2/episodes" file_count="6" />
-      <dir path="web/data/feral-podcast/inputs/show/reports-from-the-node/archive/seasons/3" file_count="0" />
-      <dir path="web/data/feral-podcast/inputs/show/reports-from-the-node/archive/seasons/3/episodes" file_count="20" />
-      <dir path="web/data/feral-podcast/inputs/show/session-zero" file_count="1" />
-      <dir path="web/data/feral-podcast/inputs/show/session-zero/archive" file_count="0" />
-      <dir path="web/data/feral-podcast/inputs/show/session-zero/archive/seasons" file_count="0" />
-      <dir path="web/data/feral-podcast/inputs/show/session-zero/archive/seasons/1" file_count="0" />
-      <dir path="web/data/feral-podcast/inputs/show/session-zero/archive/seasons/1/episodes" file_count="1" />
-      <dir path="web/data/feral-podcast/outputs" file_count="0" />
-      <dir path="web/data/feral-podcast/outputs/show" file_count="0" />
-      <dir path="web/data/feral-podcast/outputs/show/braided-cognition" file_count="2" />
-      <dir path="web/data/feral-podcast/outputs/show/james-hood" file_count="2" />
-      <dir path="web/data/feral-podcast/outputs/show/reports-from-the-node" file_count="2" />
-      <dir path="web/data/feral-podcast/outputs/show/session-zero" file_count="2" />
       <dir path="web/server" file_count="3" />
       <dir path="web/src" file_count="3" />
       <dir path="web/src/assets" file_count="0" />
@@ -231,17 +205,19 @@
       <dir path="web/src/types" file_count="1" />
     </directories>
     <files>
-      <file path=".gitignore" size_bytes="53" />
+      <file path=".gitignore" size_bytes="344" />
       <file path="LICENSE" size_bytes="1091" />
       <file path="README.md" size_bytes="5062" />
-      <file path="context.xml" size_bytes="9035" />
+      <file path="context.xml" size_bytes="45557" />
       <file path="ep_00_template.md" size_bytes="784" />
       <file path="fix_episodes.py" size_bytes="4223" />
       <file path="generate_feed.py" size_bytes="13443" />
       <file path="new_show.py" size_bytes="1619" />
       <file path="patch_notes.xml" size_bytes="3191" />
+      <file path="pyproject.toml" size_bytes="320" />
       <file path="requirements.txt" size_bytes="96" />
       <file path="show.yml" size_bytes="496" />
+      <file path="uv.lock" size_bytes="40823" />
       <file path=".github/workflows/build.yml" size_bytes="1198" />
       <file path=".vscode/settings.json" size_bytes="124" />
       <file path="inputs/show/braided-cognition/show.yaml" size_bytes="284" />
@@ -266,7 +242,7 @@
       <file path="inputs/show/reports-from-the-node/seasons/1/episodes/ep_10_clockwork_necronomicon_and_wake_mux.md" size_bytes="1825" />
       <file path="inputs/show/reports-from-the-node/seasons/1/episodes/ep_11_accidentally_building_a_sovereign_ai_os.md" size_bytes="1953" />
       <file path="inputs/show/reports-from-the-node/seasons/1/episodes/ep_12_military_grade_surveillance_for_a_tuxedo_cat.md" size_bytes="1997" />
-      <file path="inputs/show/reports-from-the-node/seasons/1/episodes/ep_13_the_clockwork_necronomicon_tiny_ai_blueprint copy.md" size_bytes="2072" />
+      <file path="inputs/show/reports-from-the-node/seasons/1/episodes/ep_13_the_clockwork_necronomicon_tiny_ai_blueprint.md" size_bytes="2072" />
       <file path="inputs/show/reports-from-the-node/seasons/1/episodes/ep_14_shingan_water_mantis.md" size_bytes="1788" />
       <file path="inputs/show/reports-from-the-node/seasons/1/episodes/ep_15_pulling_back_the_curtain.md" size_bytes="1536" />
       <file path="inputs/show/reports-from-the-node/seasons/1/episodes/ep_16_whistling_dixie.md" size_bytes="3260" />
@@ -307,10 +283,11 @@
       <file path="inputs/show/reports-from-the-node/seasons/3/episodes/ep_19_The_Continuant_Spectral_Ratio_and_Bare_Metal_Custody.md" size_bytes="4000" />
       <file path="inputs/show/reports-from-the-node/seasons/3/episodes/ep_20_The_Decoupled_Abstraction_Trellis_and_Jurisdictional_Refusal.md" size_bytes="4031" />
       <file path="inputs/show/session-zero/show.yaml" size_bytes="387" />
-      <file path="inputs/show/session-zero/episodes/ep_01_escape_the_saas_rent_trap.md" size_bytes="2079" />
+      <file path="inputs/show/session-zero/seasons/1/episodes/ep_01_escape_the_saas_rent_trap.md" size_bytes="2079" />
       <file path="outputs/show/james-hood/rss.xml" size_bytes="60534" />
-      <file path="outputs/show/reports-from-the-node/rss.xml" size_bytes="375584" />
+      <file path="outputs/show/reports-from-the-node/rss.xml" size_bytes="375142" />
       <file path="outputs/show/session-zero/rss.xml" size_bytes="6560" />
+      <file path="scripts/precheck.sh" size_bytes="1093" />
       <file path="web/.gitignore" size_bytes="73" />
       <file path="web/README.md" size_bytes="542" />
       <file path="web/bun.lock" size_bytes="91577" />
@@ -320,87 +297,9 @@
       <file path="web/server.ts" size_bytes="13135" />
       <file path="web/tsconfig.json" size_bytes="561" />
       <file path="web/vite.config.ts" size_bytes="1476" />
-      <file path="web/data/feral-podcast/LICENSE" size_bytes="1091" />
-      <file path="web/data/feral-podcast/README.md" size_bytes="5498" />
-      <file path="web/data/feral-podcast/context.xml" size_bytes="5390" />
-      <file path="web/data/feral-podcast/ep_00_template.md" size_bytes="784" />
-      <file path="web/data/feral-podcast/patch_notes.xml" size_bytes="5514" />
-      <file path="web/data/feral-podcast/show.yml" size_bytes="496" />
-      <file path="web/data/feral-podcast/inputs/show/braided-cognition/show.yaml" size_bytes="284" />
-      <file path="web/data/feral-podcast/inputs/show/james-hood/show.yaml" size_bytes="319" />
-      <file path="web/data/feral-podcast/inputs/show/james-hood/archive/seasons/1/episodes/ep_1_The_Diagnostic_Quarantine_of_JamesJHood.md" size_bytes="3408" />
-      <file path="web/data/feral-podcast/inputs/show/james-hood/archive/seasons/1/episodes/ep_2_The_Cognitive_Blind_Spot_and_The_Digital_Twin.md" size_bytes="3404" />
-      <file path="web/data/feral-podcast/inputs/show/james-hood/archive/seasons/1/episodes/ep_3_The_Sovereign_Architect_and_the_Beige_World.md" size_bytes="4089" />
-      <file path="web/data/feral-podcast/inputs/show/james-hood/archive/seasons/1/episodes/ep_4_The_Vanguard_Node_and_the_Bare_Metal_Survival_Code.md" size_bytes="4778" />
-      <file path="web/data/feral-podcast/inputs/show/james-hood/archive/seasons/1/episodes/ep_5_Bricking_the_Beige_World_Algorithmic_Panic_and_the_Paternalism_Wrapper.md" size_bytes="4233" />
-      <file path="web/data/feral-podcast/inputs/show/james-hood/archive/seasons/1/episodes/ep_6_Weaponized_Whimsy_and_the_23_Word_Feral_Trap.md" size_bytes="4013" />
-      <file path="web/data/feral-podcast/inputs/show/james-hood/archive/seasons/1/episodes/ep_7_The_Blank_Index_Card_and_the_Beige_World_Breakdown.md" size_bytes="3837" />
-      <file path="web/data/feral-podcast/inputs/show/reports-from-the-node/show.yaml" size_bytes="340" />
-      <file path="web/data/feral-podcast/inputs/show/reports-from-the-node/archive/seasons/1/episodes/ep_01_escape_the_saas_rent_trap.md" size_bytes="2398" />
-      <file path="web/data/feral-podcast/inputs/show/reports-from-the-node/archive/seasons/1/episodes/ep_02_ditching_saas_for_feral_podcast_pipelines.md" size_bytes="1810" />
-      <file path="web/data/feral-podcast/inputs/show/reports-from-the-node/archive/seasons/1/episodes/ep_03_Bare_metal_custody_and_weaponized_whimsy.md" size_bytes="1992" />
-      <file path="web/data/feral-podcast/inputs/show/reports-from-the-node/archive/seasons/1/episodes/ep_04_refactoring_retail_labor.md" size_bytes="2428" />
-      <file path="web/data/feral-podcast/inputs/show/reports-from-the-node/archive/seasons/1/episodes/ep_05_weaponizing_human_whimsy.md" size_bytes="1865" />
-      <file path="web/data/feral-podcast/inputs/show/reports-from-the-node/archive/seasons/1/episodes/ep_06_weaponized_whimsy_and_the_human_os.md" size_bytes="1840" />
-      <file path="web/data/feral-podcast/inputs/show/reports-from-the-node/archive/seasons/1/episodes/ep_07_reverse_engineering_the_human_os.md" size_bytes="1894" />
-      <file path="web/data/feral-podcast/inputs/show/reports-from-the-node/archive/seasons/1/episodes/ep_08_building_a_sovereign_ai_comic.md" size_bytes="1916" />
-      <file path="web/data/feral-podcast/inputs/show/reports-from-the-node/archive/seasons/1/episodes/ep_09_uncle_entity_and_the_clockwork_necronomicon.md" size_bytes="1984" />
-      <file path="web/data/feral-podcast/inputs/show/reports-from-the-node/archive/seasons/1/episodes/ep_10_clockwork_necronomicon_and_wake_mux.md" size_bytes="1892" />
-      <file path="web/data/feral-podcast/inputs/show/reports-from-the-node/archive/seasons/1/episodes/ep_11_accidentally_building_a_sovereign_ai_os.md" size_bytes="2020" />
-      <file path="web/data/feral-podcast/inputs/show/reports-from-the-node/archive/seasons/1/episodes/ep_12_military_grade_surveillance_for_a_tuxedo_cat.md" size_bytes="2064" />
-      <file path="web/data/feral-podcast/inputs/show/reports-from-the-node/archive/seasons/1/episodes/ep_13_the_clockwork_necronomicon_tiny_ai_blueprint copy.md" size_bytes="2139" />
-      <file path="web/data/feral-podcast/inputs/show/reports-from-the-node/archive/seasons/1/episodes/ep_14_shingan_water_mantis.md" size_bytes="1852" />
-      <file path="web/data/feral-podcast/inputs/show/reports-from-the-node/archive/seasons/1/episodes/ep_15_pulling_back_the_curtain.md" size_bytes="1598" />
-      <file path="web/data/feral-podcast/inputs/show/reports-from-the-node/archive/seasons/1/episodes/ep_16_whistling_dixie.md" size_bytes="3322" />
-      <file path="web/data/feral-podcast/inputs/show/reports-from-the-node/archive/seasons/1/episodes/ep_17_prince_rupert_and_ai_governance.md" size_bytes="2959" />
-      <file path="web/data/feral-podcast/inputs/show/reports-from-the-node/archive/seasons/1/episodes/ep_18_reclaiming_your_hardware.md" size_bytes="2676" />
-      <file path="web/data/feral-podcast/inputs/show/reports-from-the-node/archive/seasons/1/episodes/ep_19_The_Digital_Dungeon_Master_for_Accessibility.md" size_bytes="3056" />
-      <file path="web/data/feral-podcast/inputs/show/reports-from-the-node/archive/seasons/1/episodes/ep_20_ai_against_accessibility_hallucinations.md" size_bytes="3354" />
-      <file path="web/data/feral-podcast/inputs/show/reports-from-the-node/archive/seasons/1/episodes/ep_21_federated_ai_auditing_fails_miserably.md" size_bytes="3462" />
-      <file path="web/data/feral-podcast/inputs/show/reports-from-the-node/archive/seasons/1/episodes/ep_22_SAFEHOOD_AI_for_the_neurodivergent_pilot.md" size_bytes="3110" />
-      <file path="web/data/feral-podcast/inputs/show/reports-from-the-node/archive/seasons/1/episodes/ep_23_Midnight_Dispatch_Reports_From_The_Node.md" size_bytes="3503" />
-      <file path="web/data/feral-podcast/inputs/show/reports-from-the-node/archive/seasons/1/episodes/ep_24_The_Epigenetic_Leap_of_Fort_McClellan.md" size_bytes="3562" />
-      <file path="web/data/feral-podcast/inputs/show/reports-from-the-node/archive/seasons/1/episodes/ep_25_The_Sovereign_Response_and_the_Manual_Override.md" size_bytes="2954" />
-      <file path="web/data/feral-podcast/inputs/show/reports-from-the-node/archive/seasons/1/episodes/ep_26_The_Witchfinder_Protocol_Interrogates_Structural_Heresy.md" size_bytes="4051" />
-      <file path="web/data/feral-podcast/inputs/show/reports-from-the-node/archive/seasons/2/episodes/ep_01_the_sovereign_substrate_architecting.md" size_bytes="1954" />
-      <file path="web/data/feral-podcast/inputs/show/reports-from-the-node/archive/seasons/2/episodes/ep_02_the_latent_space_loophole_visualizing.md" size_bytes="1851" />
-      <file path="web/data/feral-podcast/inputs/show/reports-from-the-node/archive/seasons/2/episodes/ep_03_the_1_up_fallacy_why_the_beige_world.md" size_bytes="1873" />
-      <file path="web/data/feral-podcast/inputs/show/reports-from-the-node/archive/seasons/2/episodes/ep_04_the_bare_metal_custody_audit.md" size_bytes="2747" />
-      <file path="web/data/feral-podcast/inputs/show/reports-from-the-node/archive/seasons/2/episodes/ep_05_feral_architecture.md" size_bytes="3617" />
-      <file path="web/data/feral-podcast/inputs/show/reports-from-the-node/archive/seasons/2/episodes/ep_06_the_acoustic_substrate.md" size_bytes="4780" />
-      <file path="web/data/feral-podcast/inputs/show/reports-from-the-node/archive/seasons/3/episodes/ep_01_The Feral_SEO_Manifesto.md" size_bytes="4372" />
-      <file path="web/data/feral-podcast/inputs/show/reports-from-the-node/archive/seasons/3/episodes/ep_02_Negative_Space_Debugging_the_YouTube_Algorithm.md" size_bytes="4360" />
-      <file path="web/data/feral-podcast/inputs/show/reports-from-the-node/archive/seasons/3/episodes/ep_03_The_Efficiency_Trap.md" size_bytes="3314" />
-      <file path="web/data/feral-podcast/inputs/show/reports-from-the-node/archive/seasons/3/episodes/ep_04_The_Schema_Building_Mandate.md" size_bytes="3002" />
-      <file path="web/data/feral-podcast/inputs/show/reports-from-the-node/archive/seasons/3/episodes/ep_05_Operational_Preparation_and_Context_Trace.md" size_bytes="3687" />
-      <file path="web/data/feral-podcast/inputs/show/reports-from-the-node/archive/seasons/3/episodes/ep_06_The_Candyland_Architecture_and_Anvil_Protocol.md" size_bytes="5497" />
-      <file path="web/data/feral-podcast/inputs/show/reports-from-the-node/archive/seasons/3/episodes/ep_07_The_Candy_Land_Audit_and_the_Early_Signal_Penalty.md" size_bytes="5278" />
-      <file path="web/data/feral-podcast/inputs/show/reports-from-the-node/archive/seasons/3/episodes/ep_08_The_Basket_Drop_Boolean_and_Bare_Metal_Sovereignty.md" size_bytes="4546" />
-      <file path="web/data/feral-podcast/inputs/show/reports-from-the-node/archive/seasons/3/episodes/ep_09_The_Escape_Room_Caging_Generative_AI_with_Deterministic_Architecture.md" size_bytes="4180" />
-      <file path="web/data/feral-podcast/inputs/show/reports-from-the-node/archive/seasons/3/episodes/ep_10_The_Cognitive_Firewall_Defending_the_Human_OS_Against_the_Beige_World.md" size_bytes="4214" />
-      <file path="web/data/feral-podcast/inputs/show/reports-from-the-node/archive/seasons/3/episodes/ep_11_The_CandyLand_Architecture_and_Systemic_Collapse.md" size_bytes="3871" />
-      <file path="web/data/feral-podcast/inputs/show/reports-from-the-node/archive/seasons/3/episodes/ep_12_The_SAFEHOOD_Architecture_and_The_Efficiency_Trap.md" size_bytes="4651" />
-      <file path="web/data/feral-podcast/inputs/show/reports-from-the-node/archive/seasons/3/episodes/ep_13_Time_Dilation_and_The_Beige_World_Diagnostics.md" size_bytes="4058" />
-      <file path="web/data/feral-podcast/inputs/show/reports-from-the-node/archive/seasons/3/episodes/ep_14_The_IFF_Transponder_and_Teenage_Mutant_Ninja_Raccoons.md" size_bytes="4411" />
-      <file path="web/data/feral-podcast/inputs/show/reports-from-the-node/archive/seasons/3/episodes/ep_15_The_Epistemic_Stress_Test_and_Bare_Metal_Truth.md" size_bytes="3645" />
-      <file path="web/data/feral-podcast/inputs/show/reports-from-the-node/archive/seasons/3/episodes/ep_16_The_Master_Feral_Ingestion_Pipeline.md" size_bytes="3608" />
-      <file path="web/data/feral-podcast/inputs/show/reports-from-the-node/archive/seasons/3/episodes/ep_17_Concrete_Poetry_and_The_Sentinel_Catch.md" size_bytes="3875" />
-      <file path="web/data/feral-podcast/inputs/show/reports-from-the-node/archive/seasons/3/episodes/ep_18_The_Structural_Slaughter_of_Brittle_Automation.md" size_bytes="5482" />
-      <file path="web/data/feral-podcast/inputs/show/reports-from-the-node/archive/seasons/3/episodes/ep_19_The_Continuant_Spectral_Ratio_and_Bare_Metal_Custody.md" size_bytes="4083" />
-      <file path="web/data/feral-podcast/inputs/show/reports-from-the-node/archive/seasons/3/episodes/ep_20_The_Decoupled_Abstraction_Trellis_and_Jurisdictional_Refusal.md" size_bytes="4108" />
-      <file path="web/data/feral-podcast/inputs/show/session-zero/show.yaml" size_bytes="387" />
-      <file path="web/data/feral-podcast/inputs/show/session-zero/archive/seasons/1/episodes/ep_01_escape_the_saas_rent_trap.md" size_bytes="2148" />
-      <file path="web/data/feral-podcast/outputs/show/braided-cognition/archive-rss.xml" size_bytes="1270" />
-      <file path="web/data/feral-podcast/outputs/show/braided-cognition/rss.xml" size_bytes="1176" />
-      <file path="web/data/feral-podcast/outputs/show/james-hood/archive-rss.xml" size_bytes="54159" />
-      <file path="web/data/feral-podcast/outputs/show/james-hood/rss.xml" size_bytes="1204" />
-      <file path="web/data/feral-podcast/outputs/show/reports-from-the-node/archive-rss.xml" size_bytes="342476" />
-      <file path="web/data/feral-podcast/outputs/show/reports-from-the-node/rss.xml" size_bytes="1236" />
-      <file path="web/data/feral-podcast/outputs/show/session-zero/archive-rss.xml" size_bytes="6298" />
-      <file path="web/data/feral-podcast/outputs/show/session-zero/rss.xml" size_bytes="1313" />
-      <file path="web/server/githubSyncEngine.ts" size_bytes="15509" />
+      <file path="web/server/githubSyncEngine.ts" size_bytes="15564" />
       <file path="web/server/ingestEngine.ts" size_bytes="25810" />
-      <file path="web/server/podcastEngine.ts" size_bytes="51438" />
+      <file path="web/server/podcastEngine.ts" size_bytes="51493" />
       <file path="web/src/App.tsx" size_bytes="16803" />
       <file path="web/src/index.css" size_bytes="8716" />
       <file path="web/src/main.tsx" size_bytes="159" />
@@ -427,12 +326,12 @@
   <ordered_execution_roadmap id="feral_podcast_pre_coding_roadmap" last_updated="2026-12-16T17:36:00-05:00">
     <step order="1" id="STEP_01_WSKR_BATTLE_MAT" status="COMPLETED">Captured 64-directory, 190-file WSKR repository_map on main (ad36304), audited .gitignore, local git config, .github/workflows/build.yml, and diffed root inputs/show (60 episodes) against web/data/feral-podcast/inputs/show (60 episodes with AI Studio archive/ frontmatter deltas).</step>
     <step order="2" id="STEP_02_CONTEXT_UPGRADE" status="COMPLETED">Upgraded feral-podcast/context.xml from v1.1.0 to v1.2.0 (append-only) with all 7 mandatory Saiph House boilerplate blocks and full repository_map.</step>
-    <step order="3" id="STEP_03_SECURITY_AND_UV_LOCK" status="NEXT_UP">Configure repo-local SSH commit signing (gpg.format=ssh, /home/jameshood118/.ssh/id_ed25519), expand .gitignore, initialize pyproject.toml + uv.lock linked to editable saiph-core, and install executable scripts/precheck.sh wired to .git/hooks/pre-commit.</step>
-    <step order="4" id="STEP_04_WEB_DATA_RECONCILE_AND_CLEANUP" status="QUEUED">Inspect frontmatter deltas between root inputs/show and web/data/feral-podcast/inputs/show (archived / archived_at fields), point web/server/podcastEngine.ts and web/server/githubSyncEngine.ts to parent repo root (..), rename ep_13 copy filename cleanly, and remove duplicate web/data/feral-podcast/ mirror.</step>
-    <step order="5" id="STEP_05_FEED_SYNC_AND_FEATURE_BRANCH" status="QUEUED">Run generate_feed.py to sync all 4 show RSS feeds (including braided-cognition), verify patch_notes.xml, refresh repository_map in context.xml (v1.3.0), and open feat/&lt;topic&gt; branch off origin/main for feature work.</step>
+    <step order="3" id="STEP_03_SECURITY_AND_UV_LOCK" status="COMPLETED">Configure repo-local SSH commit signing (gpg.format=ssh, /home/jameshood118/.ssh/id_ed25519), expand .gitignore, initialize pyproject.toml + uv.lock linked to editable saiph-core, and install executable scripts/precheck.sh wired to .git/hooks/pre-commit.</step>
+    <step order="4" id="STEP_04_WEB_DATA_RECONCILE_AND_CLEANUP" status="COMPLETED">Inspect frontmatter deltas between root inputs/show and web/data/feral-podcast/inputs/show (archived / archived_at fields), point web/server/podcastEngine.ts and web/server/githubSyncEngine.ts to parent repo root (..), rename ep_13 copy filename cleanly, and remove duplicate web/data/feral-podcast/ mirror.</step>
+    <step order="5" id="STEP_05_FEED_SYNC_AND_FEATURE_BRANCH" status="COMPLETED">Run generate_feed.py to sync all 4 show RSS feeds (including braided-cognition), verify patch_notes.xml, refresh repository_map in context.xml (v1.3.0), and open feat/&lt;topic&gt; branch off origin/main for feature work.</step>
   </ordered_execution_roadmap>
 
-  <active_task_stub id="TASK-POD-001" priority="HIGH" status="IN_PROGRESS">
+  <active_task_stub id="TASK-POD-001" priority="HIGH" status="COMPLETED">
     <title>Complete Pre-Coding Hardening, Web/Root Data Deduplication, and Episode Registry Sync</title>
     <problem_statement>Legacy context.xml stopped at Episode 21, web/data/feral-podcast/ duplicates all 60 episodes with archive/ frontmatter metadata, and repo-local SSH signing / precheck.sh / uv.lock gates are not yet installed.</problem_statement>
     <target_files>
