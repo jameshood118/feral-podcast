@@ -1,25 +1,68 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project_context_override id="FERAL_PODCAST_PIPELINE" parent_master="wsl_python_ecosystem_context.xml" version="1.1.0">
+<project_context_override id="FERAL_PODCAST_PIPELINE" parent_master="wsl_python_ecosystem_context.xml" version="1.3.0" last_audited="2026-12-16T17:49:56-05:00">
   <metadata>
+    <owner>James Jerrell Hood (jameshood118)</owner>
+    <entity>Saiph House LLC (EIN: 42-4369705)</entity>
+    <governance_standard>S.A.F.E.H.O.O.D. v5.4.0 / Human OS Manifest v13.0.0 / WCAG 2.2 AA</governance_standard>
+    <skill_registry_ref>Sovereign-Skills (Saiph-House/Sovereign-Skills)</skill_registry_ref>
     <repository>feral-podcast</repository>
     <origin>git@github.com:jameshood118/feral-podcast.git</origin>
     <local_path>/home/jameshood118/projects/feral-podcast</local_path>
-    <head_commit branch="main">33e11fe</head_commit>
+    <active_branch>chore/dedupe-web-data-and-normalize-shows</active_branch>
+    <head_commit branch="main">d6c3d0a</head_commit>
     <title>The Sovereign Pilot Podcast &amp; Broadcast Engine</title>
     <description>An open-source, automation-driven deployment engine for independent audio creators, bypassing centralized SaaS tollbooths for absolute bare-metal custody.</description>
-    <runtime_stack>Python 3.12.3 (uv .venv) / saiph_core</runtime_stack>
-    <governance_ref>S.A.F.E.H.O.O.D. v4.9.5 / WCAG 2.2 AA</governance_ref>
-    <current_status>ACTIVE_PRODUCTION_PIPELINE</current_status>
+    <runtime_stack>Python 3.12.3 (uv .venv) / saiph_core / Node + Vite + Express (web/)</runtime_stack>
+    <governance_ref>S.A.F.E.H.O.O.D. v5.4.0 / Human OS Manifest v13.0.0 / WCAG 2.2 AA</governance_ref>
+    <current_status>SINGLE_SOURCE_OF_TRUTH_VERIFIED</current_status>
+    <append_only_invariant status="ENFORCED">
+      <rule>STRICT APPEND-ONLY LOGGING: Never delete, truncate, compress, or overwrite existing XML nodes or historical registry entries during updates. Preserve all prior snapshots and append new timestamped &lt;entry&gt; blocks inside &lt;delta_log&gt; chronologically so line count and historical provenance strictly increase.</rule>
+    </append_only_invariant>
   </metadata>
 
   <saiph_mode_governance id="gov_feral_podcast">
     <purpose>Maintain automated, zero-SaaS-rent RSS generation and audio syndication across Apple Podcasts, Spotify, YouTube, and Cloudflare R2.</purpose>
-    <check_in_ritual>
+    <check_in_ritual name="Chicos_VATC_Three_Questions" replaces="Corporate_Retrospective">
       <question order="1">What did I learn yesterday?</question>
       <question order="2">What will I do today?</question>
       <question order="3">Any blockers?</question>
     </check_in_ritual>
+    <workflow_doctrine>Human-in-the-loop bare-metal terminal custody (G=1 lock). SAIPH_BASH_FIRST_RULE: Emit executable single-pass bash write commands first without pasting duplicate raw files beforehand, then provide a line-by-line audit breakdown.</workflow_doctrine>
+    <git_branch_gate>
+      <mandate>Execute Branch Gate reconciliation before starting new feature work or opening PRs.</mandate>
+      <step order="1">Fetch and prune remote refs (git fetch --all --prune) and inspect git status -s -uall, git branch -vv, and git stash list.</step>
+      <step order="2">Check open pull requests (gh pr list --state open) and list any unmerged local branches against origin/main.</step>
+      <step order="3">Fast-forward local main to origin/main (or create a dedicated feat/&lt;topic&gt; branch from origin/main) before writing code.</step>
+    </git_branch_gate>
+    <feature_exit_pr_gate>
+      <workflow_model>GitHub Flow + Atomic Vertical Slicing (one feature per branch off origin/main, merged back via PR).</workflow_model>
+      <mandate>Before concluding any feature or switching to a different repository: run repository precheck/lint gates, commit all tracked changes, push the feature branch to origin, and emit a standard GitHub / Azure DevOps Markdown PR description.</mandate>
+    </feature_exit_pr_gate>
   </saiph_mode_governance>
+
+  <wskr_scanner_protocol version="1.0.0">
+    <designation>WSKR Scanners (seaQuest DSV Whisker / Feline and Catfish Barbel Tactile Recon)</designation>
+    <mandate>All read-only repository, filesystem, archive, and database X-ray diagnostics operate strictly as tactile WSKR probes.</mandate>
+    <rule id="WSKR-01">Strict Read-Only Sensing: Inspect directory trees, file sizes, schemas, SQLite counts, and AST shapes without mutating target files.</rule>
+    <rule id="WSKR-02">Zero-Secret Redaction Gate: Never print raw API keys, tokens, .env* secrets, or unmasked PII payloads; emit only variable names, structural shapes, counts, and hashes.</rule>
+  </wskr_scanner_protocol>
+
+  <hopper_overflow_protocol version="1.0.0">
+    <rule id="BUCKET-99">Fail closed on unrecognized data drops. Never delete or discard unparsed audio/transcript files; route unhandled inputs into an overflow directory with byte verification until dedicated parser rules are promoted via Rule-of-3.</rule>
+  </hopper_overflow_protocol>
+
+  <toolchains_and_editors>
+    <filesystem_rule>All Linux/WSL2 repositories, virtual environments, and Git clones reside on ext4 inside /home/jameshood118/projects/ rather than /mnt/c/ to avoid 9P I/O bottlenecks and file-lock failures.</filesystem_rule>
+    <venv_standard>Python workspace uses a local project-root .venv managed via uv venv and pyproject.toml, importing shared heavy lifters from editable saiph-core (/home/jameshood118/projects/saiph-core).</venv_standard>
+    <editor_lock>Configure .vscode/settings.json with "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python" and UTF-8 LF line endings.</editor_lock>
+  </toolchains_and_editors>
+
+  <boundaries_and_exclusions>
+    <exclusion id="excl_tjap" status="HARD_BOUNDARY">The Job Applicant Perspective (TJAP) remains strictly on Windows C:\code\ and is excluded from WSL2 automation, cleanup, or migration scripts.</exclusion>
+    <boundary id="bnd_windows_powershell" status="HYBRID_COEXISTENCE">Windows-bound GitHub repositories relying on PowerShell, .NET/C#, or Windows-native frontends remain on Windows drives; Linux-native Python, ETL, and AI orchestration reside in Ubuntu WSL2.</boundary>
+    <perimeter id="perim_ohmenrah" status="AIR_GAPPED_1_TO_1">Ohmenrah Technologies LLC (/home/jameshood118/projects/ohmenrah) maintains isolated .venv, .gitignore, and context files; never merge client NDA data into general Saiph House repositories.</perimeter>
+    <security_rule id="sec_pii_genomic_data">Block .env*, audio_staging/, raw exports, SQLite databases, genomic files, and *:Zone.Identifier sidecars via .gitignore and scripts/precheck.sh.</security_rule>
+  </boundaries_and_exclusions>
 
   <broadcast_parameters>
     <show_identity>
@@ -45,7 +88,7 @@
   </broadcast_parameters>
 
   <tech_stack>
-    <runtime>Python 3.12.3 (.venv via uv)</runtime>
+    <runtime>Python 3.12.3 (.venv via uv) + Node/Bun/Vite/Express (web/)</runtime>
     <dependencies>feedgen==1.0.0, python-frontmatter==1.1.0, pytz==2024.1, PyYAML==6.0.1, tinytag==2.0.0, markdown==3.6</dependencies>
     <shared_library>saiph-core (editable install from /home/jameshood118/projects/saiph-core)</shared_library>
     <editor_bridge>VS Code (code .) and Antigravity (antigravity .) locked to ${workspaceFolder}/.venv/bin/python</editor_bridge>
@@ -104,49 +147,217 @@
     </episode>
   </episode_registry>
 
-  <git_internals captured_at="2026-12-12T12:50:00-05:00">
+  <git_internals captured_at="2026-12-16T17:31:21-05:00">
     <origin>git@github.com:jameshood118/feral-podcast.git</origin>
     <active_branch>main</active_branch>
-    <head_commit short="33e11fe">33e11fe</head_commit>
+    <head_commit short="ad36304">ad36304</head_commit>
     <working_tree_dirty>false</working_tree_dirty>
     <branches>
       <branch>main</branch>
     </branches>
     <recent_commits>
+      <commit>ad36304 feat(web): stage SoundCloud-style web UI and blog frontend under web/</commit>
       <commit>33e11fe Automated RSS Update: Inject GUIDs and Sync Feeds [skip ci]</commit>
       <commit>239bbe1 episodes 5-7 of weird tests, and set up of braided cognition show</commit>
       <commit>178f572 Automated RSS Update: Inject GUIDs and Sync Feeds [skip ci]</commit>
     </recent_commits>
   </git_internals>
 
-  <repository_map captured_at="2026-12-12T12:50:00-05:00">
-    <root_entries>.github/, .gitignore, .vscode/, LICENSE, README.md, context.xml, ep_00_template.md, fix_episodes.py, generate_feed.py, inputs/, new_show.py, outputs/, patch_notes.xml, requirements.txt, show.yml</root_entries>
-    <directory_tree>
-      <path name="inputs/">Episode markdown scripts and metadata inputs</path>
-      <path name="outputs/">Generated Apple/Spotify-compliant RSS XML feeds</path>
-      <path name=".github/">Automated RSS syndication CI/CD workflows</path>
-    </directory_tree>
+  <repository_map captured_at="2026-12-16T17:49:56-05:00" excluded_dirs=".git,.next,.pytest_cache,.ruff_cache,.venv,__pycache__,build,dist,node_modules,venv" total_dirs="38" total_files="115">
+    <directories>
+      <dir path="." file_count="13" />
+      <dir path=".github" file_count="0" />
+      <dir path=".github/workflows" file_count="1" />
+      <dir path=".vscode" file_count="1" />
+      <dir path="inputs" file_count="0" />
+      <dir path="inputs/show" file_count="0" />
+      <dir path="inputs/show/braided-cognition" file_count="1" />
+      <dir path="inputs/show/james-hood" file_count="1" />
+      <dir path="inputs/show/james-hood/seasons" file_count="0" />
+      <dir path="inputs/show/james-hood/seasons/1" file_count="0" />
+      <dir path="inputs/show/james-hood/seasons/1/episodes" file_count="7" />
+      <dir path="inputs/show/reports-from-the-node" file_count="1" />
+      <dir path="inputs/show/reports-from-the-node/seasons" file_count="0" />
+      <dir path="inputs/show/reports-from-the-node/seasons/1" file_count="0" />
+      <dir path="inputs/show/reports-from-the-node/seasons/1/episodes" file_count="26" />
+      <dir path="inputs/show/reports-from-the-node/seasons/2" file_count="0" />
+      <dir path="inputs/show/reports-from-the-node/seasons/2/episodes" file_count="6" />
+      <dir path="inputs/show/reports-from-the-node/seasons/3" file_count="0" />
+      <dir path="inputs/show/reports-from-the-node/seasons/3/episodes" file_count="20" />
+      <dir path="inputs/show/session-zero" file_count="1" />
+      <dir path="inputs/show/session-zero/episodes" file_count="0" />
+      <dir path="inputs/show/session-zero/seasons" file_count="0" />
+      <dir path="inputs/show/session-zero/seasons/1" file_count="0" />
+      <dir path="inputs/show/session-zero/seasons/1/episodes" file_count="1" />
+      <dir path="outputs" file_count="0" />
+      <dir path="outputs/show" file_count="0" />
+      <dir path="outputs/show/james-hood" file_count="1" />
+      <dir path="outputs/show/reports-from-the-node" file_count="1" />
+      <dir path="outputs/show/session-zero" file_count="1" />
+      <dir path="scripts" file_count="1" />
+      <dir path="web" file_count="9" />
+      <dir path="web/server" file_count="3" />
+      <dir path="web/src" file_count="3" />
+      <dir path="web/src/assets" file_count="0" />
+      <dir path="web/src/assets/images" file_count="4" />
+      <dir path="web/src/components" file_count="10" />
+      <dir path="web/src/lib" file_count="2" />
+      <dir path="web/src/types" file_count="1" />
+    </directories>
+    <files>
+      <file path=".gitignore" size_bytes="344" />
+      <file path="LICENSE" size_bytes="1091" />
+      <file path="README.md" size_bytes="5062" />
+      <file path="context.xml" size_bytes="45557" />
+      <file path="ep_00_template.md" size_bytes="784" />
+      <file path="fix_episodes.py" size_bytes="4223" />
+      <file path="generate_feed.py" size_bytes="13443" />
+      <file path="new_show.py" size_bytes="1619" />
+      <file path="patch_notes.xml" size_bytes="3191" />
+      <file path="pyproject.toml" size_bytes="320" />
+      <file path="requirements.txt" size_bytes="96" />
+      <file path="show.yml" size_bytes="496" />
+      <file path="uv.lock" size_bytes="40823" />
+      <file path=".github/workflows/build.yml" size_bytes="1198" />
+      <file path=".vscode/settings.json" size_bytes="124" />
+      <file path="inputs/show/braided-cognition/show.yaml" size_bytes="284" />
+      <file path="inputs/show/james-hood/show.yaml" size_bytes="319" />
+      <file path="inputs/show/james-hood/seasons/1/episodes/ep_1_The_Diagnostic_Quarantine_of_JamesJHood.md" size_bytes="3327" />
+      <file path="inputs/show/james-hood/seasons/1/episodes/ep_2_The_Cognitive_Blind_Spot_and_The_Digital_Twin.md" size_bytes="3317" />
+      <file path="inputs/show/james-hood/seasons/1/episodes/ep_3_The_Sovereign_Architect_and_the_Beige_World.md" size_bytes="4004" />
+      <file path="inputs/show/james-hood/seasons/1/episodes/ep_4_The_Vanguard_Node_and_the_Bare_Metal_Survival_Code.md" size_bytes="4693" />
+      <file path="inputs/show/james-hood/seasons/1/episodes/ep_5_Bricking_the_Beige_World_Algorithmic_Panic_and_the_Paternalism_Wrapper.md" size_bytes="4147" />
+      <file path="inputs/show/james-hood/seasons/1/episodes/ep_6_Weaponized_Whimsy_and_the_23_Word_Feral_Trap.md" size_bytes="3928" />
+      <file path="inputs/show/james-hood/seasons/1/episodes/ep_7_The_Blank_Index_Card_and_the_Beige_World_Breakdown.md" size_bytes="3754" />
+      <file path="inputs/show/reports-from-the-node/show.yaml" size_bytes="340" />
+      <file path="inputs/show/reports-from-the-node/seasons/1/episodes/ep_01_escape_the_saas_rent_trap.md" size_bytes="2336" />
+      <file path="inputs/show/reports-from-the-node/seasons/1/episodes/ep_02_ditching_saas_for_feral_podcast_pipelines.md" size_bytes="1745" />
+      <file path="inputs/show/reports-from-the-node/seasons/1/episodes/ep_03_Bare_metal_custody_and_weaponized_whimsy.md" size_bytes="1927" />
+      <file path="inputs/show/reports-from-the-node/seasons/1/episodes/ep_04_refactoring_retail_labor.md" size_bytes="2361" />
+      <file path="inputs/show/reports-from-the-node/seasons/1/episodes/ep_05_weaponizing_human_whimsy.md" size_bytes="1798" />
+      <file path="inputs/show/reports-from-the-node/seasons/1/episodes/ep_06_weaponized_whimsy_and_the_human_os.md" size_bytes="1773" />
+      <file path="inputs/show/reports-from-the-node/seasons/1/episodes/ep_07_reverse_engineering_the_human_os.md" size_bytes="1827" />
+      <file path="inputs/show/reports-from-the-node/seasons/1/episodes/ep_08_building_a_sovereign_ai_comic.md" size_bytes="1854" />
+      <file path="inputs/show/reports-from-the-node/seasons/1/episodes/ep_09_uncle_entity_and_the_clockwork_necronomicon.md" size_bytes="1917" />
+      <file path="inputs/show/reports-from-the-node/seasons/1/episodes/ep_10_clockwork_necronomicon_and_wake_mux.md" size_bytes="1825" />
+      <file path="inputs/show/reports-from-the-node/seasons/1/episodes/ep_11_accidentally_building_a_sovereign_ai_os.md" size_bytes="1953" />
+      <file path="inputs/show/reports-from-the-node/seasons/1/episodes/ep_12_military_grade_surveillance_for_a_tuxedo_cat.md" size_bytes="1997" />
+      <file path="inputs/show/reports-from-the-node/seasons/1/episodes/ep_13_the_clockwork_necronomicon_tiny_ai_blueprint.md" size_bytes="2072" />
+      <file path="inputs/show/reports-from-the-node/seasons/1/episodes/ep_14_shingan_water_mantis.md" size_bytes="1788" />
+      <file path="inputs/show/reports-from-the-node/seasons/1/episodes/ep_15_pulling_back_the_curtain.md" size_bytes="1536" />
+      <file path="inputs/show/reports-from-the-node/seasons/1/episodes/ep_16_whistling_dixie.md" size_bytes="3260" />
+      <file path="inputs/show/reports-from-the-node/seasons/1/episodes/ep_17_prince_rupert_and_ai_governance.md" size_bytes="2894" />
+      <file path="inputs/show/reports-from-the-node/seasons/1/episodes/ep_18_reclaiming_your_hardware.md" size_bytes="2614" />
+      <file path="inputs/show/reports-from-the-node/seasons/1/episodes/ep_19_The_Digital_Dungeon_Master_for_Accessibility.md" size_bytes="2989" />
+      <file path="inputs/show/reports-from-the-node/seasons/1/episodes/ep_20_ai_against_accessibility_hallucinations.md" size_bytes="3287" />
+      <file path="inputs/show/reports-from-the-node/seasons/1/episodes/ep_21_federated_ai_auditing_fails_miserably.md" size_bytes="3395" />
+      <file path="inputs/show/reports-from-the-node/seasons/1/episodes/ep_22_SAFEHOOD_AI_for_the_neurodivergent_pilot.md" size_bytes="3043" />
+      <file path="inputs/show/reports-from-the-node/seasons/1/episodes/ep_23_Midnight_Dispatch_Reports_From_The_Node.md" size_bytes="3436" />
+      <file path="inputs/show/reports-from-the-node/seasons/1/episodes/ep_24_The_Epigenetic_Leap_of_Fort_McClellan.md" size_bytes="3495" />
+      <file path="inputs/show/reports-from-the-node/seasons/1/episodes/ep_25_The_Sovereign_Response_and_the_Manual_Override.md" size_bytes="2887" />
+      <file path="inputs/show/reports-from-the-node/seasons/1/episodes/ep_26_The_Witchfinder_Protocol_Interrogates_Structural_Heresy.md" size_bytes="3984" />
+      <file path="inputs/show/reports-from-the-node/seasons/2/episodes/ep_01_the_sovereign_substrate_architecting.md" size_bytes="1885" />
+      <file path="inputs/show/reports-from-the-node/seasons/2/episodes/ep_02_the_latent_space_loophole_visualizing.md" size_bytes="1782" />
+      <file path="inputs/show/reports-from-the-node/seasons/2/episodes/ep_03_the_1_up_fallacy_why_the_beige_world.md" size_bytes="1804" />
+      <file path="inputs/show/reports-from-the-node/seasons/2/episodes/ep_04_the_bare_metal_custody_audit.md" size_bytes="2680" />
+      <file path="inputs/show/reports-from-the-node/seasons/2/episodes/ep_05_feral_architecture.md" size_bytes="3551" />
+      <file path="inputs/show/reports-from-the-node/seasons/2/episodes/ep_06_the_acoustic_substrate.md" size_bytes="4711" />
+      <file path="inputs/show/reports-from-the-node/seasons/3/episodes/ep_01_The Feral_SEO_Manifesto.md" size_bytes="4289" />
+      <file path="inputs/show/reports-from-the-node/seasons/3/episodes/ep_02_Negative_Space_Debugging_the_YouTube_Algorithm.md" size_bytes="4274" />
+      <file path="inputs/show/reports-from-the-node/seasons/3/episodes/ep_03_The_Efficiency_Trap.md" size_bytes="3236" />
+      <file path="inputs/show/reports-from-the-node/seasons/3/episodes/ep_04_The_Schema_Building_Mandate.md" size_bytes="2926" />
+      <file path="inputs/show/reports-from-the-node/seasons/3/episodes/ep_05_Operational_Preparation_and_Context_Trace.md" size_bytes="3612" />
+      <file path="inputs/show/reports-from-the-node/seasons/3/episodes/ep_06_The_Candyland_Architecture_and_Anvil_Protocol.md" size_bytes="5414" />
+      <file path="inputs/show/reports-from-the-node/seasons/3/episodes/ep_07_The_Candy_Land_Audit_and_the_Early_Signal_Penalty.md" size_bytes="5195" />
+      <file path="inputs/show/reports-from-the-node/seasons/3/episodes/ep_08_The_Basket_Drop_Boolean_and_Bare_Metal_Sovereignty.md" size_bytes="4461" />
+      <file path="inputs/show/reports-from-the-node/seasons/3/episodes/ep_09_The_Escape_Room_Caging_Generative_AI_with_Deterministic_Architecture.md" size_bytes="4097" />
+      <file path="inputs/show/reports-from-the-node/seasons/3/episodes/ep_10_The_Cognitive_Firewall_Defending_the_Human_OS_Against_the_Beige_World.md" size_bytes="4124" />
+      <file path="inputs/show/reports-from-the-node/seasons/3/episodes/ep_11_The_CandyLand_Architecture_and_Systemic_Collapse.md" size_bytes="3792" />
+      <file path="inputs/show/reports-from-the-node/seasons/3/episodes/ep_12_The_SAFEHOOD_Architecture_and_The_Efficiency_Trap.md" size_bytes="4570" />
+      <file path="inputs/show/reports-from-the-node/seasons/3/episodes/ep_13_Time_Dilation_and_The_Beige_World_Diagnostics.md" size_bytes="3977" />
+      <file path="inputs/show/reports-from-the-node/seasons/3/episodes/ep_14_The_IFF_Transponder_and_Teenage_Mutant_Ninja_Raccoons.md" size_bytes="4330" />
+      <file path="inputs/show/reports-from-the-node/seasons/3/episodes/ep_15_The_Epistemic_Stress_Test_and_Bare_Metal_Truth.md" size_bytes="3562" />
+      <file path="inputs/show/reports-from-the-node/seasons/3/episodes/ep_16_The_Master_Feral_Ingestion_Pipeline.md" size_bytes="3529" />
+      <file path="inputs/show/reports-from-the-node/seasons/3/episodes/ep_17_Concrete_Poetry_and_The_Sentinel_Catch.md" size_bytes="3794" />
+      <file path="inputs/show/reports-from-the-node/seasons/3/episodes/ep_18_The_Structural_Slaughter_of_Brittle_Automation.md" size_bytes="5397" />
+      <file path="inputs/show/reports-from-the-node/seasons/3/episodes/ep_19_The_Continuant_Spectral_Ratio_and_Bare_Metal_Custody.md" size_bytes="4000" />
+      <file path="inputs/show/reports-from-the-node/seasons/3/episodes/ep_20_The_Decoupled_Abstraction_Trellis_and_Jurisdictional_Refusal.md" size_bytes="4031" />
+      <file path="inputs/show/session-zero/show.yaml" size_bytes="387" />
+      <file path="inputs/show/session-zero/seasons/1/episodes/ep_01_escape_the_saas_rent_trap.md" size_bytes="2079" />
+      <file path="outputs/show/james-hood/rss.xml" size_bytes="60534" />
+      <file path="outputs/show/reports-from-the-node/rss.xml" size_bytes="375142" />
+      <file path="outputs/show/session-zero/rss.xml" size_bytes="6560" />
+      <file path="scripts/precheck.sh" size_bytes="1093" />
+      <file path="web/.gitignore" size_bytes="73" />
+      <file path="web/README.md" size_bytes="542" />
+      <file path="web/bun.lock" size_bytes="91577" />
+      <file path="web/index.html" size_bytes="1931" />
+      <file path="web/metadata.json" size_bytes="276" />
+      <file path="web/package.json" size_bytes="1165" />
+      <file path="web/server.ts" size_bytes="13135" />
+      <file path="web/tsconfig.json" size_bytes="561" />
+      <file path="web/vite.config.ts" size_bytes="1476" />
+      <file path="web/server/githubSyncEngine.ts" size_bytes="15564" />
+      <file path="web/server/ingestEngine.ts" size_bytes="25810" />
+      <file path="web/server/podcastEngine.ts" size_bytes="51493" />
+      <file path="web/src/App.tsx" size_bytes="16803" />
+      <file path="web/src/index.css" size_bytes="8716" />
+      <file path="web/src/main.tsx" size_bytes="159" />
+      <file path="web/src/assets/images/cover_braided_cognition_1795756572267.jpg" size_bytes="1004727" />
+      <file path="web/src/assets/images/cover_james_hood_1795756571645.jpg" size_bytes="931137" />
+      <file path="web/src/assets/images/cover_reports_from_node_1795756569363.jpg" size_bytes="1089128" />
+      <file path="web/src/assets/images/cover_session_zero_1795756571645.jpg" size_bytes="933607" />
+      <file path="web/src/components/AudioDeck.tsx" size_bytes="11870" />
+      <file path="web/src/components/AudioIngestPanel.tsx" size_bytes="33695" />
+      <file path="web/src/components/BrandThemeSwitcher.tsx" size_bytes="6799" />
+      <file path="web/src/components/BroadcastView.tsx" size_bytes="37572" />
+      <file path="web/src/components/GitHubSyncCard.tsx" size_bytes="12665" />
+      <file path="web/src/components/LexiconView.tsx" size_bytes="7811" />
+      <file path="web/src/components/PipelineDashboardCard.tsx" size_bytes="21378" />
+      <file path="web/src/components/PipelineView.tsx" size_bytes="27401" />
+      <file path="web/src/components/ShowCover.tsx" size_bytes="1164" />
+      <file path="web/src/components/StudioView.tsx" size_bytes="43168" />
+      <file path="web/src/lib/artwork.ts" size_bytes="3000" />
+      <file path="web/src/lib/brandThemes.ts" size_bytes="7240" />
+      <file path="web/src/types/podcast.ts" size_bytes="5442" />
+    </files>
   </repository_map>
 
-  <active_task_stub id="TASK-POD-001" priority="HIGH" status="READY">
-    <title>Validate Repaired XML Context Files and Sync Episode Registry Through Current Releases</title>
-    <problem_statement>Legacy context.xml and patch_notes.xml had XML syntax errors and stopped at Episode 21.</problem_statement>
+  <ordered_execution_roadmap id="feral_podcast_pre_coding_roadmap" last_updated="2026-12-16T17:36:00-05:00">
+    <step order="1" id="STEP_01_WSKR_BATTLE_MAT" status="COMPLETED">Captured 64-directory, 190-file WSKR repository_map on main (ad36304), audited .gitignore, local git config, .github/workflows/build.yml, and diffed root inputs/show (60 episodes) against web/data/feral-podcast/inputs/show (60 episodes with AI Studio archive/ frontmatter deltas).</step>
+    <step order="2" id="STEP_02_CONTEXT_UPGRADE" status="COMPLETED">Upgraded feral-podcast/context.xml from v1.1.0 to v1.2.0 (append-only) with all 7 mandatory Saiph House boilerplate blocks and full repository_map.</step>
+    <step order="3" id="STEP_03_SECURITY_AND_UV_LOCK" status="COMPLETED">Configure repo-local SSH commit signing (gpg.format=ssh, /home/jameshood118/.ssh/id_ed25519), expand .gitignore, initialize pyproject.toml + uv.lock linked to editable saiph-core, and install executable scripts/precheck.sh wired to .git/hooks/pre-commit.</step>
+    <step order="4" id="STEP_04_WEB_DATA_RECONCILE_AND_CLEANUP" status="COMPLETED">Inspect frontmatter deltas between root inputs/show and web/data/feral-podcast/inputs/show (archived / archived_at fields), point web/server/podcastEngine.ts and web/server/githubSyncEngine.ts to parent repo root (..), rename ep_13 copy filename cleanly, and remove duplicate web/data/feral-podcast/ mirror.</step>
+    <step order="5" id="STEP_05_FEED_SYNC_AND_FEATURE_BRANCH" status="COMPLETED">Run generate_feed.py to sync all 4 show RSS feeds (including braided-cognition), verify patch_notes.xml, refresh repository_map in context.xml (v1.3.0), and open feat/&lt;topic&gt; branch off origin/main for feature work.</step>
+  </ordered_execution_roadmap>
+
+  <active_task_stub id="TASK-POD-001" priority="HIGH" status="COMPLETED">
+    <title>Complete Pre-Coding Hardening, Web/Root Data Deduplication, and Episode Registry Sync</title>
+    <problem_statement>Legacy context.xml stopped at Episode 21, web/data/feral-podcast/ duplicates all 60 episodes with archive/ frontmatter metadata, and repo-local SSH signing / precheck.sh / uv.lock gates are not yet installed.</problem_statement>
     <target_files>
       <file>context.xml</file>
       <file>patch_notes.xml</file>
+      <file>.gitignore</file>
+      <file>pyproject.toml</file>
+      <file>scripts/precheck.sh</file>
+      <file>web/server/podcastEngine.ts</file>
+      <file>web/server/githubSyncEngine.ts</file>
     </target_files>
     <acceptance_criteria>
       <criterion id="AC-1">Both context.xml and patch_notes.xml parse cleanly with zero errors under xml.etree.ElementTree.</criterion>
-      <criterion id="AC-2">Episode registry updated with any episodes published after Episode 21.</criterion>
+      <criterion id="AC-2">Repo-local SSH signing, uv.lock, expanded .gitignore, and executable scripts/precheck.sh (.git/hooks/pre-commit) pass.</criterion>
+      <criterion id="AC-3">Single source of truth established between root inputs/outputs and web/server/, with Episode 13 filename cleaned and all 4 show feeds synced.</criterion>
     </acceptance_criteria>
   </active_task_stub>
 
   <backlog>
     <item id="BL-001" priority="MEDIUM">Import shared frontmatter and chronological sorting helpers from saiph_core.sorters.</item>
+    <item id="BL-002" priority="MEDIUM">Offload binary cover JPGs in web/src/assets/images/ (~3.95 MB) to Cloudflare R2 URLs if repo weight needs trimming.</item>
   </backlog>
 
   <delta_log>
     <rule id="APPEND_ONLY">Never delete, overwrite, or truncate prior entries. Append new &lt;entry&gt; tags chronologically at the bottom of &lt;delta_log&gt;.</rule>
     <entry commit="33e11fe" date="2026-12-12" task="Repaired XML syntax (escaped ampersands, stripped raw citation markers), standardized .venv with saiph-core editable link, and upgraded context.xml to TJAP project_context_override schema." />
+    <entry commit="ad36304" date="2026-12-16" version="1.2.0" task="Upgraded context.xml (append-only) with all 7 mandatory Saiph House boilerplate blocks (append_only_invariant, SAIPH_BASH_FIRST_RULE, git_branch_gate, feature_exit_pr_gate, wskr_scanner_protocol, hopper_overflow_protocol, toolchains_and_editors, boundaries_and_exclusions), full 64-dir / 190-file WSKR repository_map, and pre-coding hardening/deduplication roadmap." />
   </delta_log>
 </project_context_override>

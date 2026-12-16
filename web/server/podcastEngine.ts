@@ -17,7 +17,7 @@ import type {
   TimestampEntry,
 } from '../src/types/podcast.ts';
 
-const REPO_ROOT = path.resolve(process.cwd(), 'data', 'feral-podcast');
+const REPO_ROOT = process.env.FERAL_REPO_ROOT ? path.resolve(process.env.FERAL_REPO_ROOT) : path.resolve(process.cwd(), '..');
 const INPUT_ROOT = path.join(REPO_ROOT, 'inputs', 'show');
 const OUTPUT_ROOT = path.join(REPO_ROOT, 'outputs', 'show');
 const README_PATH = path.join(REPO_ROOT, 'README.md');

@@ -1,0 +1,14 @@
+[project]
+name = "feral-podcast"
+version = "0.1.0"
+description = "The Sovereign Pilot Podcast & Broadcast Engine"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "feedgen==1.0.0",
+    "markdown==3.6",
+    "python-frontmatter==1.1.0",
+    "pytz==2024.1",
+    "PyYAML==6.0.1",
+    "tinytag==2.0.0",
+]
