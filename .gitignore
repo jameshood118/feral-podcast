@@ -1,2 +1,24 @@
-# Ignore local audio telemetry staging
+# Local audio telemetry staging
 audio_staging/
+
+# Python environments & bytecode
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Node / Vite build artifacts
+node_modules/
+web/dist/
+web/.vite/
+
+# Secrets, local databases & Windows Zone.Identifier sidecars
+.env
+.env.*
+!.env.example
+*.sqlite
+*.db
+*:Zone.Identifier
