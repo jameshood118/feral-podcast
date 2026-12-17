@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project_context_override id="FERAL_PODCAST_PIPELINE" parent_master="wsl_python_ecosystem_context.xml" version="1.3.0" last_audited="2026-12-16T17:49:56-05:00">
+<project_context_override id="FERAL_PODCAST_PIPELINE" parent_master="wsl_python_ecosystem_context.xml" version="1.4.0" last_audited="2026-12-16T18:08:43-05:00">
   <metadata>
     <owner>James Jerrell Hood (jameshood118)</owner>
     <entity>Saiph House LLC (EIN: 42-4369705)</entity>
@@ -350,6 +350,66 @@
     </acceptance_criteria>
   </active_task_stub>
 
+  <ordered_execution_roadmap id="feral_podcast_full_ingestion_and_sync_roadmap" last_updated="2026-12-16T18:05:00-05:00" status="ACTIVE">
+    <architectural_anchors>
+      <anchor name="EthosLab_Hopper_Clock">Enforces byte/SHA-256 stability polling, exact byte size and duration extraction, and visibility lock timers before LLM ingestion so partial transfers never enter the pipeline.</anchor>
+      <anchor name="Dropper_Golem">Quarantine intake and magic-byte inspection with deterministic UUIDv4 GUID assignment and Captains Log idempotency checks to prevent duplicate episode downloads.</anchor>
+      <anchor name="Alchemist_Golem">Two-phase classification (The Squasher factual 3-to-4 sentence distillation followed by The Classifier routing into extractedMedia[] across 7 channels with 4-to-8 tags), Sterling Sand Filter enforcement, and Gold Master Markdown compilation.</anchor>
+      <anchor name="Vault_Courier_Golem">Direct Cloudflare R2 upload for audio binaries (up to 150 MB) and WebVTT (.vtt) transcripts without committing audio binaries into Git history.</anchor>
+      <anchor name="Gate_Guard_Golem">Human-in-the-loop review gate (Ears-On Audit) with oxidation state telemetry (Clean, Exposed, Weathered, Oxidized) gating active/archive RSS XML generation and scoped GitHub pushes.</anchor>
+    </architectural_anchors>
+    <step order="1" id="STAGE_01_BRANCH_AND_PULL_RECON" status="NEXT_UP">
+      <title>Reconcile Current Branch, Sync Upstream Main, and Verify Staged Web Implementation</title>
+      <action>Inspect git status, open PRs, and branch state on chore/dedupe-web-data-and-normalize-shows; verify web/server.ts, web/server/ingestEngine.ts, web/server/githubSyncEngine.ts, web/server/podcastEngine.ts, and React components (AudioIngestPanel.tsx, PipelineView.tsx, GitHubSyncCard.tsx) against the upgrade specification.</action>
+      <verification>Confirm zero duplicate web/data/feral-podcast/ mirror remains and all paths resolve directly to root inputs/show/, ep_00_template.md, show.yml, and outputs/show/.</verification>
+    </step>
+    <step order="2" id="STAGE_02_DATA_PRESERVATION_AND_ARCHIVE_SCHEMA" status="QUEUED">
+      <title>Verify Single-Source-of-Truth Data Preservation and Active/Archive Episode Paths</title>
+      <action>Audit show metadata (inputs/show/*/show.yaml), active and archived episode Markdown files (inputs/show/*/seasons/... and archive/seasons/...), Gold Master templates (ep_00_template.md, show.yml), and generated RSS feeds (outputs/show/*/rss.xml and archive-rss.xml).</action>
+      <verification>Confirm 100% of existing episodes, UUIDv4 GUIDs, and ISO 8601 UTC timestamps remain intact with zero dropped entries.</verification>
+    </step>
+    <step order="3" id="STAGE_03_INGESTION_AND_TWO_PHASE_CLASSIFIER" status="QUEUED">
+      <title>Verify Audio Upload, Cloudflare R2 Transport, and Two-Phase Classification (Squasher to Classifier)</title>
+      <action>Verify server/ingestEngine.ts and AudioIngestPanel.tsx support up to 150 MB audio uploads, exact byte/duration extraction, optional Cloudflare R2 push for audio + WebVTT (.vtt) transcripts, two-phase classification (The Squasher -&gt; The Classifier into extractedMedia[]), Gold Master field generation, and standalone raw transcript classification via POST /api/ingest/classify.</action>
+      <verification>Confirm /api/ingest/status responds cleanly, audio binaries are excluded from Git via .gitignore and scripts/precheck.sh, and .vtt transcript URLs map to Podcasting 2.0 frontmatter.</verification>
+    </step>
+    <step order="4" id="STAGE_04_PIPELINE_AUDIT_NORMALIZATION_AND_FEEDS" status="QUEUED">
+      <title>Verify Metadata Normalization, Active/Archive RSS Generation, and Live XML Inspection</title>
+      <action>Verify PipelineView.tsx and server.ts routes for metadata normalization (/api/pipeline/normalize), active/archive RSS generation (/api/pipeline/generate), bulk and per-episode archive toggling (/api/pipeline/archive-all, /api/shows/:slug/episodes/:id/archive), live XML inspection/download, and metadata audit findings.</action>
+      <verification>Confirm active rss.xml and archive-rss.xml endpoints render valid Podcasting 2.0 XML across all shows without corrupting existing GUIDs.</verification>
+    </step>
+    <step order="5" id="STAGE_05_GITHUB_SYNC_AND_EXPORT" status="QUEUED">
+      <title>Verify Scoped GitHub Diff, Push, and Tarball Export</title>
+      <action>Verify githubSyncEngine.ts and GitHubSyncCard.tsx support live diffing (/api/github/diff), atomic commits (/api/github/push) strictly scoped to managed podcast data files (inputs/ and outputs/), and .tar.gz archive export (/api/github/export).</action>
+      <verification>Confirm /api/github/status responds cleanly and .env* secrets or audio binaries are never staged or pushed.</verification>
+    </step>
+    <step order="6" id="STAGE_06_BUILD_GATES_AND_PR_EXIT" status="QUEUED">
+      <title>Execute TypeScript, Vite, Precheck, and Endpoint Verification Gates and Open PR</title>
+      <action>Run cd web &amp;&amp; npm run lint (tsc --noEmit) &amp;&amp; npm run build (vite build), smoke-test /api/catalog, /api/ingest/status, /api/github/status, and active/archive RSS endpoints, run ./scripts/precheck.sh at repo root, commit context.xml v1.4.0, and open PR to main.</action>
+      <verification>Zero TypeScript errors, zero Vite bundle errors, all API/RSS smoke checks HTTP 200, and scripts/precheck.sh PASS.</verification>
+    </step>
+  </ordered_execution_roadmap>
+
+  <active_task_stub id="TASK-POD-002" priority="HIGH" status="IN_PROGRESS">
+    <title>Upgrade Manual Pipeline to Full Feral Podcast Ingestion and Sync Architecture Post-Pull</title>
+    <problem_statement>Complete verification and wiring of the full TypeScript/Express/React ingestion, two-phase Squasher/Classifier engine, active/archive RSS feed management, Cloudflare R2 media transport, and scoped GitHub sync architecture in web/ without duplicating data folders or committing secrets/binaries.</problem_statement>
+    <target_files>
+      <file>web/server.ts</file>
+      <file>web/server/ingestEngine.ts</file>
+      <file>web/server/githubSyncEngine.ts</file>
+      <file>web/server/podcastEngine.ts</file>
+      <file>web/src/components/AudioIngestPanel.tsx</file>
+      <file>web/src/components/PipelineView.tsx</file>
+      <file>web/src/components/GitHubSyncCard.tsx</file>
+      <file>context.xml</file>
+    </target_files>
+    <acceptance_criteria>
+      <criterion id="AC-1">cd web &amp;&amp; npm run lint (tsc --noEmit) and npm run build (vite build) exit 0 with zero errors.</criterion>
+      <criterion id="AC-2">/api/catalog, /api/ingest/status, /api/github/status, and active/archive RSS XML endpoints respond cleanly.</criterion>
+      <criterion id="AC-3">Existing show.yaml, episode Markdown files, templates, GUIDs, and timestamps are preserved with zero .env* secrets or audio binaries committed to Git.</criterion>
+    </acceptance_criteria>
+  </active_task_stub>
+
   <backlog>
     <item id="BL-001" priority="MEDIUM">Import shared frontmatter and chronological sorting helpers from saiph_core.sorters.</item>
     <item id="BL-002" priority="MEDIUM">Offload binary cover JPGs in web/src/assets/images/ (~3.95 MB) to Cloudflare R2 URLs if repo weight needs trimming.</item>
@@ -359,5 +419,7 @@
     <rule id="APPEND_ONLY">Never delete, overwrite, or truncate prior entries. Append new &lt;entry&gt; tags chronologically at the bottom of &lt;delta_log&gt;.</rule>
     <entry commit="33e11fe" date="2026-12-12" task="Repaired XML syntax (escaped ampersands, stripped raw citation markers), standardized .venv with saiph-core editable link, and upgraded context.xml to TJAP project_context_override schema." />
     <entry commit="ad36304" date="2026-12-16" version="1.2.0" task="Upgraded context.xml (append-only) with all 7 mandatory Saiph House boilerplate blocks (append_only_invariant, SAIPH_BASH_FIRST_RULE, git_branch_gate, feature_exit_pr_gate, wskr_scanner_protocol, hopper_overflow_protocol, toolchains_and_editors, boundaries_and_exclusions), full 64-dir / 190-file WSKR repository_map, and pre-coding hardening/deduplication roadmap." />
+    <entry commit="HEAD" date="2026-12-16" version="1.3.0" task="Executed STEP_03 through STEP_05 pre-coding hardening: configured repo-local SSH commit signing, uv.lock, expanded .gitignore, executable scripts/precheck.sh, removed duplicate web/data/feral-podcast/ mirror so web/server/ resolves root inputs/ and outputs/, cleaned Episode 13 filename, and refreshed 38-dir / 115-file repository_map." />
+    <entry commit="HEAD" date="2026-12-16" version="1.4.0" task="Locked 6-stage feral_podcast_full_ingestion_and_sync_roadmap and TASK-POD-002 mapping Copper Golem / EthosLab Hopper Clock state machines (Dropper, Hopper Clock, Alchemist Squasher/Classifier, Vault Courier R2, Gate Guard) to web/server/ and React UI verification gates." />
   </delta_log>
 </project_context_override>
