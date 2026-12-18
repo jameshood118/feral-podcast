@@ -16,10 +16,10 @@ if [ -n "$STAGED" ]; then
   fi
 fi
 
-echo "[precheck] Validating XML manifests (context.xml, patch_notes.xml)..."
+echo "[precheck] Validating XML manifests (feral_podcast_context.xml, patch_notes.xml)..."
 python3 - <<'PY'
 import xml.etree.ElementTree as ET
-for path in ("context.xml", "patch_notes.xml"):
+for path in ("feral_podcast_context.xml", "patch_notes.xml"):
     ET.parse(path)
     print(f"  OK: {path}")
 PY
