@@ -3,7 +3,7 @@
 
 /*
  * BrandStyleBible Semantic Theme Tokens
- * Stored as numeric index 0..3 in localStorage ("feral-podcast-brand-theme").
+ * Stored as numeric index 0..4 in localStorage ("feral-podcast-brand-theme").
  * All foreground/background pairs are calibrated for WCAG 2.2 Level AA (>= 4.5:1 text, >= 3:1 controls).
  */
 
@@ -291,4 +291,98 @@
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* 4: 2005 In Utero Zine (Kurt Cobain x Poison Ivy Lair — Oxidized Copper & Aged Parchment) */
+:root[data-brand-theme="4"] {
+  --t-canvas: #141e18;
+  --t-canvas-gradient: linear-gradient(165deg, #121a15 0%, #1d2b22 48%, #1a1612 100%);
+  --t-surface: #1f1b16;
+  --t-surface-alt: #28231c;
+  --t-surface-muted: #2a362e;
+  --t-surface-hover: #314237;
+  --t-ink: #f3e7ce;
+  --t-ink-body: #e7d9bc;
+  --t-ink-muted: #c9bc9f;
+  --t-border: #b8863b;
+  --t-border-subtle: #4e8a7d;
+  --t-accent: #4e8a7d;
+  --t-accent-hover: #d49a3a;
+  --t-accent-fg: #141e18;
+  --t-accent-text: #8ad3c3;
+  --t-btn-primary: #b8863b;
+  --t-btn-primary-hover: #d49a3a;
+  --t-btn-primary-fg: #141e18;
+  --t-active-tab-bg: #e7d9bc;
+  --t-active-tab-fg: #1a1612;
+  --t-status-ok: #7cd4a7;
+  --t-status-warn: #f0c068;
+  --t-status-err: #f296a0;
+  --t-focus: #f3e7ce;
+  --t-font-display: "Georgia", "Times New Roman", serif;
+  --t-font-body: "IBM Plex Sans", "Plus Jakarta Sans", system-ui, sans-serif;
+  --t-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --t-border-width: 2px;
+  --t-radius-card: 20px 6px 18px 8px / 8px 18px 6px 20px;
+  --t-radius-control: 16px 4px 14px 6px / 6px 14px 4px 16px;
+  --t-card-shadow: 0 4px 0 #0d0b08;
+  --t-control-shadow: 0 2px 0 #0d0b08;
+  --t-heading-shadow: 0 1px 0 rgba(20, 30, 24, 0.85);
+}
+
+/* Organic asymmetric botanical control geometry strictly on Theme 4 */
+:root[data-brand-theme="4"] button,
+:root[data-brand-theme="4"] a.brand-control,
+:root[data-brand-theme="4"] .brand-control {
+  border-radius: 16px 4px 14px 6px / 6px 14px 4px 16px;
+}
+
+/* ============================================================================
+ * Global WCAG 2.2 AA & Section 508 Interaction Baseline (All Themes 0..4)
+ * ============================================================================ */
+a[href],
+button:not(:disabled),
+summary,
+label[for],
+select:not(:disabled),
+[role="button"]:not([aria-disabled="true"]),
+[role="tab"]:not([aria-disabled="true"]),
+[role="link"]:not([aria-disabled="true"]),
+input[type="button"]:not(:disabled),
+input[type="submit"]:not(:disabled),
+input[type="reset"]:not(:disabled),
+input[type="checkbox"]:not(:disabled),
+input[type="radio"]:not(:disabled) {
+  cursor: pointer;
+}
+
+button:disabled,
+select:disabled,
+input:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+a[href]:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[role="button"]:focus-visible,
+[role="tab"]:focus-visible,
+[tabindex]:not([tabindex="-1"]):focus-visible {
+  outline: 3px solid var(--t-focus, #f3e7ce);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
