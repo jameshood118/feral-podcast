@@ -259,3 +259,17 @@ export interface GitHubPushResult {
   deletedCount: number;
 }
 
+
+export type GolemStatus =
+  | 'idle'
+  | 'sorting'
+  | 'forging'
+  | 'uploading_r2'
+  | 'synced';
+
+export interface GolemState {
+  status: GolemStatus;
+  queue_count: number;
+  active_show: string | null;
+  updated_at: string;
+}
