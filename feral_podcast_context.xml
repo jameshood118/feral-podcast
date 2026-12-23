@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project_context_override id="FERAL_PODCAST_PIPELINE" parent_master="SaiphHouse_Context.xml" version="1.4.0" last_audited="2026-12-16T18:08:43-05:00">
+<project_context_override id="FERAL_PODCAST_PIPELINE" parent_master="SaiphHouse_Context.xml" version="1.5.0" last_audited="2026-12-16T18:08:43-05:00">
   <metadata>
     <owner>James Jerrell Hood (jameshood118)</owner>
     <entity>Saiph House LLC (EIN: 42-4369705)</entity>
@@ -421,5 +421,6 @@
     <entry commit="ad36304" date="2026-12-16" version="1.2.0" task="Upgraded context.xml (append-only) with all 7 mandatory Saiph House boilerplate blocks (append_only_invariant, SAIPH_BASH_FIRST_RULE, git_branch_gate, feature_exit_pr_gate, wskr_scanner_protocol, hopper_overflow_protocol, toolchains_and_editors, boundaries_and_exclusions), full 64-dir / 190-file WSKR repository_map, and pre-coding hardening/deduplication roadmap." />
     <entry commit="HEAD" date="2026-12-16" version="1.3.0" task="Executed STEP_03 through STEP_05 pre-coding hardening: configured repo-local SSH commit signing, uv.lock, expanded .gitignore, executable scripts/precheck.sh, removed duplicate web/data/feral-podcast/ mirror so web/server/ resolves root inputs/ and outputs/, cleaned Episode 13 filename, and refreshed 38-dir / 115-file repository_map." />
     <entry commit="HEAD" date="2026-12-16" version="1.4.0" task="Locked 6-stage feral_podcast_full_ingestion_and_sync_roadmap and TASK-POD-002 mapping Copper Golem / EthosLab Hopper Clock state machines (Dropper, Hopper Clock, Alchemist Squasher/Classifier, Vault Courier R2, Gate Guard) to web/server/ and React UI verification gates." />
+    <entry version="1.5.0" timestamp="2026-12-22T20:06:00-05:00">Locked 2005 Nirvana In Utero collage aesthetic (zero clowns) and Copper Golem architecture: GolemStrip semantically mounted inside PipelineDashboardCard.tsx, GolemOverlay mounted as fixed z-50 pointer-events-none layer marching over text without layout shift, both reading sanitized outputs/golem_state.json. PR #4 merged (bb9e0eb) with strict precheck branch protection active on main.</entry>
   </delta_log>
 </project_context_override>
