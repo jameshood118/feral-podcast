@@ -25,6 +25,8 @@ for path in ("feral_podcast_context.xml", "patch_notes.xml"):
 PY
 
 echo "[precheck] Syntax-checking root Python compilers..."
-.venv/bin/python -m py_compile fix_episodes.py generate_feed.py new_show.py
+PYTHON_BIN="python3"
+[ -x ".venv/bin/python" ] && PYTHON_BIN=".venv/bin/python"
+"$PYTHON_BIN" -m py_compile fix_episodes.py generate_feed.py new_show.py
 
 echo "[precheck] ALL GATES PASSED."
