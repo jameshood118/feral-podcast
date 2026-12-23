@@ -19,6 +19,7 @@ import {LexiconView} from './components/LexiconView';
 import {PipelineView} from './components/PipelineView';
 import {StudioView} from './components/StudioView';
 import {AudioDeck} from './components/AudioDeck';
+import {GolemOverlay} from './components/GolemOverlay';
 
 type ActiveSection = 'broadcast' | 'lexicon' | 'pipeline' | 'studio';
 
@@ -463,6 +464,9 @@ export default function App() {
         onClose={() => setPlayingEpisode(null)}
         onAnnounce={handleAnnounce}
       />
+
+      {/* Non-blocking z-50 Copper Golem overlay */}
+      <GolemOverlay />
     </div>
   );
 }
