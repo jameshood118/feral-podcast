@@ -1,4 +1,4 @@
-export type BrandThemeId = 0 | 1 | 2 | 3;
+export type BrandThemeId = 0 | 1 | 2 | 3 | 4;
 
 export const BRAND_THEME_STORAGE_KEY = 'feral-podcast-brand-theme';
 export const DEFAULT_BRAND_THEME_ID: BrandThemeId = 0;
@@ -184,6 +184,37 @@ export const BRAND_THEMES: BrandThemeDefinition[] = [
       tooltipBg: '#2A4B3C',
       tooltipBorder: '#1E2622',
       tooltipText: '#F7F3EA',
+    },
+  },
+  {
+    id: 4,
+    xmlId: 'in-utero-zine-2005',
+    name: '2005 In Utero Zine',
+    shortLabel: 'Zine',
+    paletteName: 'Aged Parchment · Oxidized Copper · Tar Ink',
+    description: 'Dirty 2005 band-zine collage with oxidized copper accents and Victorian clockwork framing. Zero clowns.',
+    isDark: true,
+    swatches: [
+      {name: 'Tar Ink', hex: '#1a1612'},
+      {name: 'Aged Parchment', hex: '#e7d9bc'},
+      {name: 'Oxidized Copper', hex: '#4e8a7d'},
+      {name: 'Brass Stamp', hex: '#b8863b'},
+    ],
+    mediaGuidelines: {
+      print: 'Yellowed newsprint grain, taped Polaroid borders, zero rounded corners.',
+      video: 'Hand-stamped lower thirds, analog tape hiss framing, zero corporate gloss.',
+      movie: 'Victorian automated-show lithographs paired with bare-metal workshop shots.',
+      music: '90s analog 4-track warmth and un-sanded room tone.',
+    },
+    chartColors: {
+      primaryStroke: '#d49a3a',
+      secondaryStroke: '#4e8a7d',
+      barFill: '#b8863b',
+      gridStroke: '#3a3026',
+      tickFill: '#e7d9bc',
+      tooltipBg: '#1a1612',
+      tooltipBorder: '#b8863b',
+      tooltipText: '#f3e7ce',
     },
   },
 ];

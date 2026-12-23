@@ -12,6 +12,7 @@ import {
 import {Table2, TrendingUp} from 'lucide-react';
 import type {EpisodeRecord, ShowRecord} from '../types/podcast';
 import {type BrandThemeId, getBrandThemeById} from '../lib/brandThemes';
+import {GolemStrip} from './GolemStrip';
 
 interface PipelineDashboardCardProps {
   shows: ShowRecord[];
@@ -190,6 +191,8 @@ export function PipelineDashboardCard({
   }, [series]);
 
   return (
+    <div className="space-y-4">
+      <GolemStrip />
     <section
       aria-labelledby="pipeline-dashboard-heading"
       className="brand-card p-6 sm:p-7 space-y-6"
@@ -575,5 +578,6 @@ export function PipelineDashboardCard({
         </>
       )}
     </section>
+    </div>
   );
 }
