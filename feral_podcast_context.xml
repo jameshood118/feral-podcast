@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project_context_override id="FERAL_PODCAST_PIPELINE" parent_master="SaiphHouse_Context.xml" version="1.5.0" last_audited="2026-12-16T18:08:43-05:00">
+<project_context_override id="FERAL_PODCAST_PIPELINE" parent_master="feral_broadcast_rig_master_context.xml" version="1.5.0" last_audited="2026-12-16T18:08:43-05:00">
   <metadata>
     <owner>James Jerrell Hood (jameshood118)</owner>
     <entity>Saiph House LLC (EIN: 42-4369705)</entity>
@@ -425,5 +425,6 @@
     <entry version="1.9.0" timestamp="2026-12-22T20:15:00-05:00">PR #5 squash-merged into main (bb9e0eb..a2a2acb); stale jhood/wire-golem-state-ui deleted. Cut jhood/mount-golem-ui-and-theme off origin/main to mount GolemStrip (PipelineDashboardCard.tsx), GolemOverlay (App.tsx z-50 pointer-events-none), and 2005 In Utero Zine theme (BrandThemeId 4 in web/src/lib/brandThemes.ts). Synced with feral_broadcast_rig_master_context.xml v1.6.0.</entry>
     <entry version="1.8.0" timestamp="2026-12-22T20:22:00-05:00">LOCKED CREATIVE CANON ("the feel of this"): Kurt Cobain designing Uma Thurman Poison Ivy lair sets in 2005—non-standard organic/botanical button shapes (still WCAG 2.2 AA accessible with focus-visible and keyboard support), flowy overgrown vine/collage patterns, oxidized copper, aged In Utero parchment, deep greenhouse moss, zero clowns. Mounted GolemStrip inside PipelineDashboardCard.tsx alongside GolemOverlay (App.tsx z-50) and BrandThemeId 4 (in-utero-zine-2005). Synced with feral_broadcast_rig_master_context.xml v1.7.0.</entry>
     <entry version="1.9.0" timestamp="2026-12-22T20:36:00-05:00">Fixed brandThemes.ts:225 array splice (0f57bcb) on PR #6 (jhood/mount-golem-ui-and-theme). Verified live local render at http://127.0.0.1:3000: 4 shows, 60 active episodes, 33 hr 26 min runtime, 5/5 themes (including 4 Zine), and fixed z-50 GOLEM: IDLE overlay floating over content without layout shift. Synced with feral_broadcast_rig_master_context.xml v1.8.0.</entry>
-  </delta_log>
+    <entry version="1.9.1" timestamp="2026-12-30T04:00:00-05:00">Re-pointed parent_master from SaiphHouse_Context.xml to feral_broadcast_rig_master_context.xml so load-context auto-loads the 02_masters media-arm chain; logged PR #7 (3ff780e) 2005 In Utero Zine CSS tokens and WCAG 2.2 AA focus states.</entry>
+</delta_log>
 </project_context_override>
